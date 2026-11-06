@@ -2,13 +2,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: 2023-03-23 09:27+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"PO-Revision-Date: 2026-11-06 09:37+0000\n"
+"Last-Translator: Znuny Weblate user 79 "
+"<syunmin@users.noreply.translations.znuny.org>\n"
+"Language-Team: Japanese <https://translations.znuny.org/projects/znuny/znuny/"
+"ja/>\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminACL.tt
 msgid "Actions"
@@ -88,7 +92,7 @@ msgstr ""
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminACL.tt
 msgid "Show All"
-msgstr ""
+msgstr "全て表示"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminACL.tt
 msgid "Please note: This table represents the execution order of the ACLs. If you need to change the order in which ACLs are executed, please change the names of the affected ACLs."
@@ -3542,7 +3546,7 @@ msgstr "応答ヘッダーを追加"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Additional request headers"
-msgstr ""
+msgstr "追加のリクエストヘッダー"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Header"
@@ -3554,7 +3558,7 @@ msgstr "応答ヘッダーを追加する"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Add request header"
-msgstr ""
+msgstr "リクエストヘッダーを追加"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPSOAP.tt
 msgid "e.g. https://example.com:8000/Webservice/Example"
@@ -4250,7 +4254,7 @@ msgstr "通知"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminOAuth2TokenManagement/Edit.tt
 msgid "Expired token"
-msgstr ""
+msgstr "期限切れのトークン"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminOAuth2TokenManagement/Edit.tt
 msgid "Shows a notification for admins below the top menu if the OAuth2 token has expired."
@@ -6406,7 +6410,7 @@ msgstr "新しいテンプレートにキューを追加してください。"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminTemplate.tt
 msgid "Template Management"
-msgstr ""
+msgstr "テンプレート管理"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminTemplate.tt
 msgid "Edit Template"
@@ -7158,7 +7162,7 @@ msgstr "ロックチケット"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentDashboardTicketGeneric.tt
 msgid "My owned tickets"
-msgstr ""
+msgstr "所有チケット"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentDashboardTicketGeneric.tt
 msgid "My watched tickets"
@@ -7330,7 +7334,7 @@ msgstr "この設定は現在保存できません。"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentPreferences.tt
 msgid "Save setting"
-msgstr ""
+msgstr "設定を保存"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentPreferences.tt
 msgid "Save this setting"
@@ -7906,7 +7910,7 @@ msgstr ""
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketNoteToLinkedTicket.tt
 msgid "Notes"
-msgstr ""
+msgstr "メモ"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketNoteToLinkedTicket.tt
 msgid "Note to linked Ticket"
@@ -7970,11 +7974,11 @@ msgstr "この画面のアクティブなフィルターを削除します。"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketOverviewNavBar.tt
 msgid "Clear all filters"
-msgstr ""
+msgstr "全てのフィルターをクリア"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketOverviewNavBar.tt
 msgid "Remove mention"
-msgstr ""
+msgstr "言及を削除"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketOverviewNavBar.tt
 msgid "Tickets per page"
@@ -8322,7 +8326,7 @@ msgstr "オブジェクトをリンク"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketZoom/MentionsTable.tt
 msgid "Mentions"
-msgstr ""
+msgstr "言及"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketActionCommon/TicketInformation.tt
 msgid "Archive"
@@ -8498,11 +8502,11 @@ msgstr "パスワードを忘れましたか？"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/CustomerLogin.tt
 msgid "2 Factor Token"
-msgstr ""
+msgstr "二要素認証トークン"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/CustomerLogin.tt
 msgid "Your 2 Factor Token"
-msgstr ""
+msgstr "あなたの二要素認証トークン"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/CustomerLogin.tt
 msgid "Log In"
@@ -10991,7 +10995,7 @@ msgstr "最後の記事の全ての受信者"
 
 #. Perl Module: Kernel/Modules/AdminNotificationEvent.pm
 msgid "All agents who are mentioned in the ticket"
-msgstr ""
+msgstr "チケットで言及されている全ての担当者"
 
 #. Perl Module: Kernel/Modules/AdminNotificationEvent.pm
 msgid "Invisible to customer"
@@ -12135,7 +12139,7 @@ msgstr "担当のロック済チケット"
 
 #. Perl Module: Kernel/Modules/AgentTicketMentionView.pm
 msgid "New mention"
-msgstr ""
+msgstr "新規言及"
 
 #. Perl Module: Kernel/Modules/AgentTicketMentionView.pm
 msgid "My Mentions"
@@ -12719,7 +12723,7 @@ msgstr ""
 
 #. Perl Module: Kernel/Modules/Mentions.pm
 msgid "%s users will be mentioned"
-msgstr ""
+msgstr "%s 人のユーザーが言及されます"
 
 #. Perl Module: Kernel/Modules/PublicCalendar.pm
 msgid "No %s!"
@@ -13411,15 +13415,15 @@ msgstr "ロック済チケット合計"
 
 #. Perl Module: Kernel/Output/HTML/ToolBar/TicketMention.pm
 msgid "Total mentions"
-msgstr ""
+msgstr "言及総数"
 
 #. Perl Module: Kernel/Output/HTML/ToolBar/TicketMention.pm
 msgid "Total new mentions"
-msgstr ""
+msgstr "新規言及総数"
 
 #. Perl Module: Kernel/Output/HTML/ToolBar/TicketMention.pm
 msgid "New mentions"
-msgstr ""
+msgstr "新規言及"
 
 #. Perl Module: Kernel/Output/HTML/ToolBar/TicketOwner.pm
 msgid "Owned Tickets New"
@@ -13615,7 +13619,7 @@ msgstr ""
 
 #. Perl Module: Kernel/System/Mention.pm
 msgid "LastMention"
-msgstr ""
+msgstr "最近の言及"
 
 #. Perl Module: Kernel/System/NotificationEvent.pm
 msgid "Couldn't read Notification configuration file. Please make sure the file is valid."
@@ -20505,7 +20509,7 @@ msgstr "チケット送信失敗通知"
 
 #. XML Definition: scripts/database/initial_insert.xml
 msgid "Mention notification"
-msgstr ""
+msgstr "言及通知"
 
 #. JS File: var/httpd/htdocs/js/Core.AJAX.js
 msgid "Error during AJAX communication. Status: %s, Error: %s"
@@ -21109,7 +21113,7 @@ msgstr ""
 
 #. JS File: var/httpd/htdocs/js/Core.Agent.SharedSecretGenerator.js
 msgid "Generate"
-msgstr ""
+msgstr "生成"
 
 #. JS File: var/httpd/htdocs/js/Core.Agent.SortedTree.js
 msgid "This element has children elements and can currently not be removed."
@@ -22382,6 +22386,9 @@ msgstr ""
 #. SysConfig
 msgid "Enter your shared secret to enable two factor authentication. WARNING: Make sure that you add the shared secret to your generator application and the application works well. Otherwise you will be not able to login anymore without the two factor token."
 msgstr ""
+"二要素認証を有効にするには、共有シークレットを入力してください。警告: 共有"
+"シークレットを認証アプリに登録し、アプリが正常に動作することを必ず確認してく"
+"ださい。そうしないと、二要素認証トークンがなければログインできなくなります。"
 
 #. SysConfig
 msgid "Escalated Tickets"
@@ -22681,7 +22688,7 @@ msgstr "大"
 
 #. SysConfig
 msgid "Last Mentions"
-msgstr ""
+msgstr "最近の言及"
 
 #. SysConfig
 msgid "Last Screen Overview"
@@ -22905,15 +22912,15 @@ msgstr "中"
 
 #. SysConfig
 msgid "Mentioned in article"
-msgstr ""
+msgstr "記事にて言及"
 
 #. SysConfig
 msgid "Mentioned in ticket"
-msgstr ""
+msgstr "チケットにて言及"
 
 #. SysConfig
 msgid "Mentions."
-msgstr ""
+msgstr "言及。"
 
 #. SysConfig
 msgid "Merge this ticket and all articles into another ticket"
@@ -22954,7 +22961,7 @@ msgstr "担当サービス"
 
 #. SysConfig
 msgid "My last changed tickets"
-msgstr ""
+msgstr "自分が最近変更したチケット"
 
 #. SysConfig
 msgid "NameX"
@@ -22982,7 +22989,7 @@ msgstr "新規プロセスチケット"
 
 #. SysConfig
 msgid "News"
-msgstr ""
+msgstr "ニュース"
 
 #. SysConfig
 msgid "No public key found."
@@ -23458,7 +23465,7 @@ msgstr "このチケットを保留に設定"
 
 #. SysConfig
 msgid "Shared Secret"
-msgstr ""
+msgstr "共有シークレット"
 
 #. SysConfig
 msgid "Show the history for this ticket"
@@ -23478,7 +23485,7 @@ msgstr ""
 
 #. SysConfig
 msgid "Shows last mention of tickets."
-msgstr ""
+msgstr "チケットにおける最後の言及を表示"
 
 #. SysConfig
 msgid "Signature data."
@@ -25532,3 +25539,9 @@ msgstr ""
 msgid "If enabled, users that haven't selected a time zone yet will be notified to do so. Note: Notification will not be shown if (1) user has not yet selected a time zone and (2) ZnunyTimeZone and UserDefaultTimeZone do match and (3) are not set to UTC."
 msgstr ""
 
+msgctxt "1"
+msgid "Note"
+msgstr "メモ"
+
+msgid "mention"
+msgstr "言及"
