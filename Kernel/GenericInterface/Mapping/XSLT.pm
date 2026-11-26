@@ -655,7 +655,7 @@ sub _MappedDataIsSafeXML {
 
 Returns true when the URL starts with a configured HTTPS include prefix.
 
-The prefix is compared exactly, including case. Entries that do not start with https:// are ignored.
+The prefix is compared literally, including case. Entries that do not start with C<https://> are ignored.
 
     my $Matches = $MappingObject->_AllowedIncludePrefixMatches(
         URL => 'https://znuny.de/mapping/functions.xsl',
