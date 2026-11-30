@@ -244,45 +244,45 @@ $Selenium->RunTest(
         # Check for "default" visible columns in the Linked Ticket widget.
         $Self->Is(
             $Selenium->execute_script(
-                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(1)').text();"
+                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(1) span.Gray').text().trim();"
             ),
-            ' Ticket# ',
+            'Ticket#',
             'Default 1st column name',
         );
         $Self->Is(
             $Selenium->execute_script(
-                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(2)').text();"
+                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(2) span.Gray').text().trim();"
             ),
-            ' Title ',
+            'Title',
             'Default 2nd column name',
         );
         $Self->Is(
             $Selenium->execute_script(
-                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(3)').text();"
+                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(3) span.Gray').text().trim();"
             ),
-            ' State ',
+            'State',
             'Default 3th column name',
         );
         $Self->Is(
             $Selenium->execute_script(
-                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(4)').text();"
+                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(4) span.Gray').text().trim();"
             ),
-            ' Queue ',
+            'Queue',
             'Default 4th column name',
         );
         $Self->Is(
             $Selenium->execute_script(
-                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(5)').text();"
+                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(5) span.Gray').text().trim();"
             ),
-            ' Created ',
+            'Created',
             'Default 5th column name',
         );
 
         $Self->Is(
             $Selenium->execute_script(
-                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(6)').text();"
+                "return \$('#WidgetTicket .DataTable thead tr th:nth-child(6) span.Gray').text().trim();"
             ),
-            ' Linked as ',
+            'Linked as',
             'Default 6th column name',
         );
 
@@ -380,45 +380,45 @@ $Selenium->RunTest(
             # Check for "updated" visible columns in the Linked Ticket widget.
             $Self->Is(
                 $Selenium->execute_script(
-                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(1)').text();"
+                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(1) span.Gray').text().trim();"
                 ),
-                ' Age ',
+                'Age',
                 'Updated 1st column name',
             );
             $Self->Is(
                 $Selenium->execute_script(
-                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(2)').text();"
+                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(2) span.Gray').text().trim();"
                 ),
-                ' Title ',
+                'Title',
                 'Updated 2nd column name',
             );
             $Self->Is(
                 $Selenium->execute_script(
-                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(3)').text();"
+                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(3) span.Gray').text().trim();"
                 ),
-                ' Ticket# ',
+                'Ticket#',
                 'Updated 3th column name',
             );
             $Self->Is(
                 $Selenium->execute_script(
-                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(4)').text();"
+                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(4) span.Gray').text().trim();"
                 ),
-                ' Queue ',
+                'Queue',
                 'Updated 4th column name',
             );
             $Self->Is(
                 $Selenium->execute_script(
-                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(5)').text();"
+                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(5) span.Gray').text().trim();"
                 ),
-                ' Created ',
+                'Created',
                 'Updated 5th column name',
             );
 
             $Self->Is(
                 $Selenium->execute_script(
-                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(6)').text();"
+                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(6) span.Gray').text().trim();"
                 ),
-                ' Linked as ',
+                'Linked as',
                 'Updated 6th column name',
             );
 
@@ -467,9 +467,9 @@ $Selenium->RunTest(
             # Check if TicketNumber is still there.
             $Self->Is(
                 $Selenium->execute_script(
-                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(1)').text();"
+                    "return \$('#WidgetTicket .DataTable thead tr th:nth-child(1) span.Gray').text().trim();"
                 ),
-                ' Ticket# ',
+                'Ticket#',
                 'Ticket# is still there.',
             );
         }
