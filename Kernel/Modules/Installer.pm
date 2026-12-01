@@ -270,7 +270,7 @@ sub Run {
         if ( $CheckMode eq 'DB' ) {
             my %DBCredentials;
             for my $Param (
-                qw(DBUser DBPassword DBHost DBType DBPort DBSID DBName InstallType OTRSDBUser OTRSDBPassword)
+                qw(DBUser DBPassword DBHost DBType DBPort DBSID DBName InstallType ZnunyDBUser ZnunyDBPassword)
                 )
             {
                 $DBCredentials{$Param} = $ParamObject->GetParam( Param => $Param ) || '';
@@ -439,7 +439,7 @@ sub Run {
 
         my %DBCredentials;
         for my $Param (
-            qw(DBUser DBPassword DBHost DBType DBName DBSID DBPort InstallType OTRSDBUser OTRSDBPassword)
+            qw(DBUser DBPassword DBHost DBType DBName DBSID DBPort InstallType ZnunyDBUser ZnunyDBPassword)
             )
         {
             $DBCredentials{$Param} = $ParamObject->GetParam( Param => $Param ) || '';
@@ -507,8 +507,8 @@ sub Run {
 
                 @Statements = (
                     "CREATE DATABASE `$DB{DBName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci",
-                    "CREATE USER `$DB{OTRSDBUser}`\@`$DB{Host}` IDENTIFIED BY '$DB{OTRSDBPassword}'",
-                    "GRANT ALL PRIVILEGES ON `$DB{DBName}`.* TO `$DB{OTRSDBUser}`\@`$DB{Host}` WITH GRANT OPTION",
+                    "CREATE USER `$DB{ZnunyDBUser}`\@`$DB{Host}` IDENTIFIED BY '$DB{ZnunyDBPassword}'",
+                    "GRANT ALL PRIVILEGES ON `$DB{DBName}`.* TO `$DB{ZnunyDBUser}`\@`$DB{Host}` WITH GRANT OPTION",
                     "FLUSH PRIVILEGES",
                 );
             }
@@ -521,8 +521,8 @@ sub Run {
 
             if ( $DB{InstallType} eq 'CreateDB' ) {
                 @Statements = (
-                    "CREATE ROLE \"$DB{OTRSDBUser}\" WITH LOGIN PASSWORD '$DB{OTRSDBPassword}'",
-                    "CREATE DATABASE \"$DB{DBName}\" OWNER=\"$DB{OTRSDBUser}\" ENCODING 'utf-8'",
+                    "CREATE ROLE \"$DB{ZnunyDBUser}\" WITH LOGIN PASSWORD '$DB{ZnunyDBPassword}'",
+                    "CREATE DATABASE \"$DB{DBName}\" OWNER=\"$DB{ZnunyDBUser}\" ENCODING 'utf-8'",
                 );
             }
 
@@ -591,8 +591,8 @@ sub Run {
                 DatabaseDSN  => $DB{ConfigDSN},
                 DatabaseHost => $DB{DBHost},
                 Database     => $DB{DBSID},
-                DatabaseUser => $DB{OTRSDBUser},
-                DatabasePw   => $DB{OTRSDBPassword},
+                DatabaseUser => $DB{ZnunyDBUser},
+                DatabasePw   => $DB{ZnunyDBPassword},
             );
         }
         else {
@@ -600,8 +600,8 @@ sub Run {
                 DatabaseDSN  => $DB{ConfigDSN},
                 DatabaseHost => $DB{DBHost},
                 Database     => $DB{DBName},
-                DatabaseUser => $DB{OTRSDBUser},
-                DatabasePw   => $DB{OTRSDBPassword},
+                DatabaseUser => $DB{ZnunyDBUser},
+                DatabasePw   => $DB{ZnunyDBPassword},
             );
         }
 
@@ -627,8 +627,8 @@ sub Run {
         $Kernel::OM->ObjectParamAdd(
             'Kernel::System::DB' => {
                 DatabaseDSN  => $DB{DSN},
-                DatabaseUser => $DB{OTRSDBUser},
-                DatabasePw   => $DB{OTRSDBPassword},
+                DatabaseUser => $DB{ZnunyDBUser},
+                DatabasePw   => $DB{ZnunyDBPassword},
                 Type         => $DB{DBType},
             },
         );
@@ -1096,7 +1096,7 @@ sub ConnectToDB {
     my @NeededKeys = qw(DBType DBHost DBUser DBPassword);
 
     if ( $Param{InstallType} eq 'CreateDB' ) {
-        push @NeededKeys, qw(OTRSDBUser OTRSDBPassword);
+        push @NeededKeys, qw(ZnunyDBUser ZnunyDBPassword);
     }
 
     # For Oracle we require DBSID and DBPort.
@@ -1120,10 +1120,10 @@ sub ConnectToDB {
         }
     }
 
-    # If we do not need to create a database for OTRS OTRSDBuser equals DBUser.
+    # If we do not need to create a database for OTRS ZnunyDBUser equals DBUser.
     if ( $Param{InstallType} ne 'CreateDB' ) {
-        $Param{OTRSDBUser}     = $Param{DBUser};
-        $Param{OTRSDBPassword} = $Param{DBPassword};
+        $Param{ZnunyDBUser}     = $Param{DBUser};
+        $Param{ZnunyDBPassword} = $Param{DBPassword};
     }
 
     # Create DSN string for backend.

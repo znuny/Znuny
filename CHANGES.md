@@ -1,3 +1,6 @@
+# 7.5.1 2026-xx-xx
+ - 2026-12-01 Changed: Reworked installer test and test database handling.
+
 # 7.5.1 2026-11-25
  - 2026-11-25 Changed: ZNUNY_ smart tags now work alongside OTRS_ tags, in any letter case, in appointment notifications, recipient fields, transition actions, config values, and merge, bounce and next-state tags.
  - 2026-11-25 Fixed: Process did not advance to the next activity when a transition action changed a dynamic field in the same request, for example a web service invoker result. The new config option Process::Transition::MaxTransitionsPerRequest (default 1) limits the transitions evaluated per request.

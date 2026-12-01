@@ -84,9 +84,9 @@
                             [% Translate("Database User") | html %] ([% Translate("New") | html %])
                         </h4>
 
-                        <label for="OTRSDBUser">[% Translate("User") | html %]:</label>
+                        <label for="ZnunyDBUser">[% Translate("User") | html %]:</label>
                         <div class="Field">
-                            <input type="text" id="OTRSDBUser" name="OTRSDBUser" value="[% Config("DatabaseUser") %]" class="W50pc" autocomplete="off" />
+                            <input type="text" id="ZnunyDBUser" name="ZnunyDBUser" value="[% Config("DatabaseUser") %]" class="W50pc" autocomplete="off" />
                             <p class="FieldExplanation">
                                 [% Translate("A new database user with limited permissions will be created for this Znuny system.") | html %]
                             </p>
@@ -94,16 +94,16 @@
                     </div>
 
                     <div class="field-wrapper">
-                        <label for="OTRSDBPassword">[% Translate("Password") | html %]:</label>
+                        <label for="ZnunyDBPassword">[% Translate("Password") | html %]:</label>
                         <div class="Field">
-                            <input type="password" id="OTRSDBPassword" name="OTRSDBPassword" value="[% Data.Password | html %]" class="W50pc" autocomplete="off" />
+                            <input type="password" id="ZnunyDBPassword" name="ZnunyDBPassword" value="[% Data.Password | html %]" class="W50pc" autocomplete="off" />
                         </div>
                     </div>
 
                     <div class="field-wrapper">
-                        <label for="RepeatOTRSDBPassword">[% Translate("Repeat Password") | html %]:</label>
+                        <label for="RepeatZnunyDBPassword">[% Translate("Repeat Password") | html %]:</label>
                         <div class="Field">
-                            <input type="password" id="RepeatOTRSDBPassword" name="RepeatOTRSDBPassword" value="[% Data.Password | html %]" class="W50pc" autocomplete="off" />
+                            <input type="password" id="RepeatZnunyDBPassword" name="RepeatZnunyDBPassword" value="[% Data.Password | html %]" class="W50pc" autocomplete="off" />
                             <p class="FieldExplanation">
                                 [% Translate("Generated password") | html %]: <span="Emphasis">[% Data.Password | html %]</span>
                             </p>

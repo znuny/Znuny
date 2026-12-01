@@ -1208,7 +1208,30 @@ sub TestDatabaseCleanup {
         return;
     }
 
-    my $DBObject = $Kernel::OM->Get('Kernel::System::DB');
+    # Always use a dedicated DB object for the test database. The instance DB object may already have
+    #   fallen back to DatabaseDSN (e.g. during DESTROY), which would drop the instance tables.
+    my $ConfigObject = $Kernel::OM->Get('Kernel::Config');
+    my $TestDatabase = $ConfigObject->Get('TestDatabase') || {};
+    my $TestDSN      = $TestDatabase->{DatabaseDSN}      // '';
+    my $InstanceDSN  = $ConfigObject->Get('DatabaseDSN') // '';
+
+    if ( !$TestDSN || $TestDSN eq $InstanceDSN ) {
+        $Kernel::OM->Get('Kernel::System::Log')->Log(
+            Priority => 'error',
+            Message  => 'TestDatabaseCleanup refused: TestDatabase DSN is missing or equals the instance DatabaseDSN.',
+        );
+        return;
+    }
+
+    my $DBObject = $Kernel::OM->Create(
+        'Kernel::System::DB',
+        ObjectParams => {
+            DatabaseDSN  => $TestDSN,
+            DatabaseUser => $TestDatabase->{DatabaseUser},
+            DatabasePw   => $TestDatabase->{DatabasePw},
+        },
+    );
+    return if !$DBObject;
 
     # Get a list of all tables in database.
     my @Tables = $DBObject->ListTables();
@@ -1361,18 +1384,18 @@ sub DatabaseXMLExecute {
 This function will set a dynamic field value for a object.
 
     my $Success = $HelperObject->DynamicFieldSet(
-        Field      => 'DF1',
-        ObjectID   => 123,
-        Value      => '123',
+        Field    => 'DF1',
+        ObjectID => 123,
+        Value    => '123',
     );
 
 or
 
     my $Success = $HelperObject->DynamicFieldSet(
-        Field          => 'DF1',
-        ObjectID       => 123,
-        Value          => '123',
-        UserID         => 123, # optional
+        Field    => 'DF1',
+        ObjectID => 123,
+        Value    => '123',
+        UserID   => 123,     # optional
     );
 
 Returns:
@@ -1404,8 +1427,8 @@ sub DynamicFieldSet {
     my $Field          = $Param{Field};
     my $ObjectID       = $Param{ObjectID};
     my $Value          = $Param{Value};
-    my $UnitTestObject = $Param{UnitTestObject};
-    my $UserID         = $Param{UserID} || 1;
+    my $UnitTestObject = $Param{UnitTestObject} || $Self->{UnitTestDriverObject};
+    my $UserID         = $Param{UserID}         || 1;
 
     my $DynamicFieldConfig = $DynamicFieldObject->DynamicFieldGet(
         Name => $Field,
@@ -1419,7 +1442,7 @@ sub DynamicFieldSet {
         UserID             => $UserID,
     );
 
-    $Self->{UnitTestDriverObject}->True(
+    $UnitTestObject->True(
         $Success,
         "HelperObject->DynamicFieldSet('$Field', '$Value') was successful."
     );
