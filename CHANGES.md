@@ -1,4 +1,4 @@
-# 6.5.28 2026-xx-xx
+# 6.5.28 2027-??-??
  - 2025-12-01 Fixed: UnitTests. Thanks to Paweł Bogusławski (@pboguslawski) for reporting. [#904](https://github.com/znuny/Znuny/issues/904)
 
 # 6.5.27 2026-11-25
