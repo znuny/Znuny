@@ -1,4 +1,4 @@
-# 7.5.1 2026-xx-xx
+# 7.5.2 2026-??-??
  - 2026-12-01 Changed: Reworked installer test and test database handling.
 
 # 7.5.1 2026-11-25
