@@ -390,10 +390,11 @@ sub Status {
 
             if ($RegisteredPID) {
 
-                # check if process is running
+                # Check if process is running. kill 0 also fails with EPERM if the process exists
+                # but belongs to another user (e.g. when status is called as the web server user).
                 my $RunningPID = kill 0, $RegisteredPID;
 
-                if ($RunningPID) {
+                if ( $RunningPID || $!{EPERM} ) {
                     print STDOUT "Daemon running\n";
                     return 1;
                 }
