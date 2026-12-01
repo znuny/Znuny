@@ -1,3 +1,6 @@
+# 6.5.28 2026-xx-xx
+ - 2025-12-01 Fixed: UnitTests. Thanks to Paweł Bogusławski (@pboguslawski) for reporting. [#904](https://github.com/znuny/Znuny/issues/904)
+
 # 6.5.27 2026-11-25
  - 2026-11-25 Fixed: Support bundle generation could hang because the Perl module audit walked the home directory.
  - 2026-11-25 Security: Fixed permission checks when using dynamic fields of type Webservice. Thanks to @kta1kri for reporting the issue.
