@@ -2427,23 +2427,17 @@ sub ConfigChecksum {
 sub AutoloadPerlPackages {
     my ($Self) = @_;
 
-    return 1 if !$Self->{AutoloadPerlPackages};
-    return 1 if ref $Self->{AutoloadPerlPackages} ne 'HASH';
-    my %AutoloadConfiguration = %{ $Self->{AutoloadPerlPackages} };
-    return 1 if !%AutoloadConfiguration;
+    my $AutoloadConfiguration = $Self->{AutoloadPerlPackages};
+    return 1 if ref $AutoloadConfiguration ne 'HASH';
 
     CONFIGKEY:
-    for my $ConfigKey (sort keys %AutoloadConfiguration) {
-
-        my $ConfigValue = $AutoloadConfiguration{$ConfigKey};
+    for my $ConfigKey (sort keys %$AutoloadConfiguration) {
+        my $ConfigValue = $AutoloadConfiguration->{$ConfigKey};
 
         next CONFIGKEY if ref $ConfigValue ne 'ARRAY';
 
         PACKAGE:
-        for my $Package ( @{$ConfigValue} ) {
-
-            next PACKAGE if !$Package;
-
+        for my $Package ( grep { defined } @{$ConfigValue} ) {
             if ( substr($Package, 0, 16) ne 'Kernel::Autoload' ) {
                 print STDERR "Error: Autoload packages must be located in Kernel/Autoload, skipping $Package\n";
                 next PACKAGE;
@@ -2454,6 +2448,11 @@ sub AutoloadPerlPackages {
                 my $FileName = $Package =~ s{::}{/}smxgr;
                 require $FileName . '.pm'; ## nofilter(TidyAll::Plugin::Znuny::Perl::Require)
             };
+            if ( $@ ) {
+                my $ErrorMessage = $@;
+                chomp $ErrorMessage;
+                print STDERR "Error loading Autoload package $Package: $ErrorMessage\n";
+            }
         }
     }
 
