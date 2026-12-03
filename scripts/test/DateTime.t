@@ -64,50 +64,42 @@ $Self->Is(
     'Legacy OTRSTimeZoneGet() must return the same value as ZnunyTimeZoneGet().'
 );
 
-# Legacy Kernel/Config.pm style: OTRSTimeZone set while ZnunyTimeZone is still the
-# unmodified SysConfig default (UTC). The getter must prefer OTRSTimeZone.
+# ZnunyTimeZone from Kernel::Config wins. Legacy OTRSTimeZone is not consulted here;
+# migration copies it into ZnunyTimeZone.
 {
-    my $SysConfigObject      = $Kernel::OM->Get('Kernel::System::SysConfig');
-    my %ZnunyTimeZoneSetting = $SysConfigObject->SettingGet(
-        Name  => 'ZnunyTimeZone',
-        NoLog => 1,
+    my $PreviousZnunyTimeZone = $ConfigObject->Get('ZnunyTimeZone');
+    my $PreviousOTRSTimeZone  = $ConfigObject->Get('OTRSTimeZone');
+
+    $ConfigObject->Set(
+        Key   => 'ZnunyTimeZone',
+        Value => 'UTC',
+    );
+    $ConfigObject->Set(
+        Key   => 'OTRSTimeZone',
+        Value => 'Europe/Berlin',
     );
 
-    if ( !$ZnunyTimeZoneSetting{IsModified} ) {
-        my $PreviousZnunyTimeZone = $ConfigObject->Get('ZnunyTimeZone');
-        my $PreviousOTRSTimeZone  = $ConfigObject->Get('OTRSTimeZone');
+    $Self->Is(
+        $DateTimeObject->ZnunyTimeZoneGet(),
+        'UTC',
+        'ZnunyTimeZoneGet() must use ZnunyTimeZone and ignore legacy OTRSTimeZone.',
+    );
 
-        $ConfigObject->Set(
-            Key   => 'ZnunyTimeZone',
-            Value => 'UTC',
-        );
+    $ConfigObject->Set(
+        Key   => 'ZnunyTimeZone',
+        Value => $PreviousZnunyTimeZone,
+    );
+    if ( defined $PreviousOTRSTimeZone ) {
         $ConfigObject->Set(
             Key   => 'OTRSTimeZone',
-            Value => 'Europe/Berlin',
+            Value => $PreviousOTRSTimeZone,
         );
-
-        $Self->Is(
-            $DateTimeObject->ZnunyTimeZoneGet(),
-            'Europe/Berlin',
-            'ZnunyTimeZoneGet() must honor legacy OTRSTimeZone when ZnunyTimeZone is unmodified.',
-        );
-
+    }
+    else {
         $ConfigObject->Set(
-            Key   => 'ZnunyTimeZone',
-            Value => $PreviousZnunyTimeZone,
+            Key   => 'OTRSTimeZone',
+            Value => '',
         );
-        if ( defined $PreviousOTRSTimeZone ) {
-            $ConfigObject->Set(
-                Key   => 'OTRSTimeZone',
-                Value => $PreviousOTRSTimeZone,
-            );
-        }
-        else {
-            $ConfigObject->Set(
-                Key   => 'OTRSTimeZone',
-                Value => '',
-            );
-        }
     }
 }
 

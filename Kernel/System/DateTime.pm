@@ -30,7 +30,7 @@ Exporter::export_ok_tags('all');
 use DateTime;
 use DateTime::TimeZone;
 use Scalar::Util                  qw( looks_like_number );
-use Kernel::System::VariableCheck qw( IsArrayRefWithData IsHashRefWithData IsStringWithData );
+use Kernel::System::VariableCheck qw( IsArrayRefWithData IsHashRefWithData );
 
 our %ObjectManagerFlags = (
     NonSingleton            => 1,
@@ -41,7 +41,6 @@ our @ObjectDependencies = (
     'Kernel::Config',
     'Kernel::System::Main',
     'Kernel::System::Log',
-    'Kernel::System::SysConfig',
 );
 
 our $Locale = DateTime::Locale->load('en_US');
@@ -1699,28 +1698,7 @@ Returns:
 =cut
 
 sub ZnunyTimeZoneGet {
-    my $ConfigObject    = $Kernel::OM->Get('Kernel::Config');
-    my $SysConfigObject = $Kernel::OM->Get('Kernel::System::SysConfig');
-
-    my $ZnunyTimeZone = $ConfigObject->Get('ZnunyTimeZone');
-    my $OTRSTimeZone  = $ConfigObject->Get('OTRSTimeZone');
-
-    # SysConfig default for ZnunyTimeZone is UTC. That value is truthy, so a plain
-    # || fallback never reaches a legacy OTRSTimeZone from Kernel/Config.pm.
-    # If ZnunyTimeZone was never customized, prefer OTRSTimeZone when present.
-    my %ZnunyTimeZoneSetting = $SysConfigObject->SettingGet(
-        Name  => 'ZnunyTimeZone',
-        NoLog => 1,
-    );
-    if (
-        !$ZnunyTimeZoneSetting{IsModified}
-        && IsStringWithData($OTRSTimeZone)
-        )
-    {
-        return $OTRSTimeZone;
-    }
-
-    return $ZnunyTimeZone || $OTRSTimeZone || 'UTC';
+    return $Kernel::OM->Get('Kernel::Config')->Get('ZnunyTimeZone') || 'UTC';
 }
 
 =head2 OTRSTimeZoneGet()

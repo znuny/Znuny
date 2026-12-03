@@ -304,8 +304,8 @@ $Selenium->RunTest(
             if ($CreateDatabase) {
                 $Selenium->execute_script(
                     "\$('#ZnunyDBUser').val('$NewDBUser');"
-                    . "\$('#ZnunyDBPassword').val('$NewDBPassword');"
-                    . "\$('#RepeatZnunyDBPassword').val('$NewDBPassword');"
+                        . "\$('#ZnunyDBPassword').val('$NewDBPassword');"
+                        . "\$('#RepeatZnunyDBPassword').val('$NewDBPassword');"
                 );
             }
 
@@ -335,7 +335,7 @@ $Selenium->RunTest(
                     [ '#ZnunyDBUser'           => $NewDBUser ],
                     [ '#ZnunyDBPassword'       => $NewDBPassword ],
                     [ '#RepeatZnunyDBPassword' => $NewDBPassword ],
-                    [ '#DBName'               => $DBName ],
+                    [ '#DBName'                => $DBName ],
                     )
                 {
                     $Selenium->find_element( $Field->[0], 'css' )->clear();
