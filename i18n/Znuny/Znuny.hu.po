@@ -3269,8 +3269,8 @@ msgid "Controller mapping for Invoker"
 msgstr "Vezérlő leképezés a meghívóhoz"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr "Az a vezérlő, amelyhez a meghívónak kéréseket kell küldenie. A kettősponttal „:” megjelölt változók az adatok értékével lesznek helyettesítve és a kéréssel együtt kerülnek átadásra. (például /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "Az a vezérlő, amelyhez a meghívónak kéréseket kell küldenie. A ':' jellel megjelölt változók a kimenő adatokból kerülnek helyettesítésre a leképezés után (ha be van állítva). A beágyazott mezők pontot használnak (például /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13660,7 +13660,7 @@ msgstr "Ez a beállítás felülbírálható a felhasználói beállításokban,
 msgid "Customer user \"%s\" already exists."
 msgstr "A(z) „%s” ügyfél-felhasználó már létezik."
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
 msgstr "Ez az e-mail-cím már használatban van egy másik ügyfél-felhasználónál."
 
@@ -25805,4 +25805,52 @@ msgstr "Adminisztrátori kézikönyv megtekintése"
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "Az újraküldés nem lehetséges ennél a bejegyzésnél!"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "Meghatározza, hogy a Ticket::Frontend::PendingDiffTime alapján számított alapértelmezett várakozási dátumnak ki kell-e hagynia azokat a napokat, amelyek munkaszüneti napok, vagy amelyeken ebben a naptárban nincs munkaidő."
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "Nincs munkaidő"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr ""
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr ""
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "Hiba: állítsa be az adatbázison az innodb_redo_log_capacity értékét legalább %s MB méretűre (jelenleg: %s MB, ajánlott: %s MB). További információkért nézze meg a következőt: %s."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "InnoDB redo napló kapacitása"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "Az innodb_redo_log_capacity beállításnak legalább 256 MB értékűnek kell lennie."
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "A fiók létrehozása nem sikerült. Próbálja meg később újra."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "Meghatározza azokat az ügyfél-felhasználó mezőket, amelyeket az önregisztráció a kérésből elfogad. A UserLogin, UserCustomerID, UserCustomerIDs, UserPassword és ValidID soha nem a kérésből származik."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "Az önregisztrációs próbálkozások maximális száma IP-címenként a korlát időablakában. A 0 érték kikapcsolja a korlátozást."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "Az önregisztráció korlátozásának időablaka másodpercben. Az ablakon belüli próbálkozások beleszámítanak a maximumba."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "HTTPS URL-előtagok, amelyeket egy XSLT-leképezés betölthet az xsl:import, xsl:include vagy document() használatával. Minden bejegyzésnek https:// előtaggal kell kezdődnie, és a kis- és nagybetűket is figyelembe véve pontosan összehasonlításra kerül a kért URL elejével. A gazdagép előtagjának perjellel kell végződnie, például https://znuny.de/. Egy előtag egyetlen erőforrást is megnevezhet, például https://blabla.com/xslt/onlythisfile.txt. Az üres lista minden hálózati URL-t megtagad. A https:// előtaggal nem kezdődő bejegyzéseket a rendszer figyelmen kívül hagyja."
 

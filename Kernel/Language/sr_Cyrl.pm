@@ -25,7 +25,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.912785094763893;
+    $Self->{Completeness}        = 0.912924951892239;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -1198,8 +1198,8 @@ sub Data {
             'Цела путања директоријума сертификационог тела где се складиште CA сертификати у систему датотека.',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => 'нпр. /opt/otrs/var/certificates/SOAP/CA',
         'Controller mapping for Invoker' => 'Мапирање контролера за позиваоца',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            'Контролер коме ће позивалац прослеђивати захтеве. Променљиве обележене са \':\' ће бити замењене њиховим вредностима и прослеђене заједно са захтевом (нпр. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'Контролер коме ће позивалац прослеђивати захтеве. Променљиве обележене са \':\' замењују се из излазних података након мапирања (ако је подешено). Угњеждена поља користе тачку (нпр. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => 'Важећа команда захтева за позиваоца',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             'Специфична HTTP команда за примену на захтеве са овим позиваоцем (необавезно).',
@@ -4200,6 +4200,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Термин није пронађен!',
+        'No permission!' => 'Без дозволе!',
         'Never' => 'Никада',
         'Every Day' => 'Сваки дан',
         'Every Week' => 'Сваке седмице',
@@ -4224,7 +4225,6 @@ sub Data {
         'after the appointment has been started' => 'пошто термин започне',
         'before the appointment ends' => 'пре него што се термин заврши',
         'after the appointment has been ended' => 'пошто се термин заврши',
-        'No permission!' => 'Без дозволе!',
         'Cannot delete ticket appointment!' => 'Није могуће обрисати термин тикета!',
         'No permissions!' => 'Без дозволе!',
 
@@ -4631,6 +4631,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'База података већ садржи податке - требало би да буде празна.',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             'Грешка: Молимо да проверите да ваша база података прихвата пакете по величини веће од %s MB  (тренутно прихвата пакете величине до %s MB). Молимо да прилагодите параметар max_allowed_packet подешавање у вашој бази података како би избегли грешке.',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Грешка: Молимо да подесете вредност за innodb_redo_log_capacity у вашој бази података на најмање %s MB (тренутно: %s MB, препоручено: %s MB). За више информација, молимо погледајте на %s.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Грешка: Молимо да подесете вредност за innodb_log_file_size у вашој бази података на најмање %s MB (тренутно: %s MB, препоручено: %s MB). За више информација, молимо погледајте на %s.',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5053,8 +5055,6 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => 'Клијент корисник "%s" већ постоји.',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
             'Ова адреса електронске поште је већ искоришћена за другог клијент корисника.',
 
@@ -5222,6 +5222,9 @@ sub Data {
             'Пронађене су табеле које немају \'utf8\' као карактерсет.',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'Капацитет InnoDB redo лога',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'Подешавање innodb_redo_log_capacity мора бити барем 256 MB.',
         'InnoDB Log File Size' => 'Величина InnoDB лог датотеке',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'Подешавање innodb_log_file_size мора бити барем 256 MB.',
 
@@ -5591,6 +5594,7 @@ sub Data {
             'Ова имејл адреса већ постоји. Молимо, пријавите се или ресетујте вашу лозинку.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Регистрација ове имејл адресе није дозвољено. Молимо да контактирате подршку.',
+        'Could not create account. Please try again later.' => 'Налог није могао да буде креиран. Покушајте поново касније.',
         'Added via Customer Panel (%s)' => 'Додато преко клијентског панела (%s)',
         'Customer user can\'t be added!' => 'Не може се додати клијент корисник!',
         'Can\'t send account info!' => 'Не могу послати инфо о налогу!',
@@ -5976,6 +5980,8 @@ sub Data {
             'Уколико је укључено, корисници који још нису одабрали временску зону биће обавештени о томе. Напомена: обавештење неће бити приказано уколико (1) корисник још није одабрао временску зону и (2) OTRSTimeZone и UserDefaultTimeZone се подударају и (3) нису постављена на UTC.',
         'Maximum Number of a calendar shown in a dropdown.' => 'Максимални број календара приказан у листи.',
         'Define the start day of the week for the date picker.' => 'Дефиниши први дан у недељи за избор датума.',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Одређује да ли подразумевани датум чекања заснован на Ticket::Frontend::PendingDiffTime треба да прескочи дане који су празници или немају радно време у овом календару.',
         'Adds the permanent vacation days.' => 'Трајно додаје нерадне дане.',
         'Adds the one time vacation days.' => 'Једнократно додаје нерадне дане.',
         'Defines the hours and week days to count the working time.' => 'Одређује сате и дане у недељи у назначеном календару, ради рачунања радног времена.',
@@ -7859,6 +7865,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'HTTPS URL префикси које XSLT мапирање може да учита помоћу xsl:import, xsl:include или document(). Сваки унос мора да почиње са https:// и упоређује се тачно, укључујући велика и мала слова, са почетком захтеваног URL-а. Префикс домаћина треба да се завршава косом цртом, на пример https://znuny.de/. Префикс може да именује и један ресурс, на пример https://blabla.com/xslt/onlythisfile.txt. Празна листа одбија сваку мрежну URL адресу. Уноси који не почињу са https:// се занемарују.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8089,6 +8097,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Дефинише поља корисника клијента која саморегистрација прихвата из захтева. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword и ValidID се никада не узимају из захтева.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Највећи број покушаја саморегистрације по IP адреси у прозору ограничења. Поставите 0 да бисте искључили ограничење.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Временски прозор у секундама за ограничење саморегистрације. Покушаји у овом прозору се рачунају у максимум.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'неважећи-привремено',
@@ -8537,6 +8551,7 @@ sub Data {
             'Да ли стварно желите да поништите ово подешавање на његову претходну вредност?',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Нема радног времена',
         'Open date selection' => 'Отвори избор датума',
         'Invalid date (need a future date)!' => 'Неисправан датум (неопходан датум у будућности)!',
         'Invalid date (need a past date)!' => 'Неисправан датум (неопходан датум у прошлости)!',
@@ -9563,6 +9578,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

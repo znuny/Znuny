@@ -32,7 +32,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D/%M/%Y';
     $Self->{DateInputFormat}     = '%D/%M/%Y';
     $Self->{DateInputFormatLong} = '%D/%M/%Y - %T';
-    $Self->{Completeness}        = 0.246386122711211;
+    $Self->{Completeness}        = 0.247915330339962;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -1205,8 +1205,8 @@ sub Data {
             '',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => '',
         'Controller mapping for Invoker' => '',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            '',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'Kontroler, kterému má invoker odesílat požadavky. Proměnné označené \':\' se nahrazují z odchozích dat po mapování (pokud je nakonfigurováno). Vnořená pole používají tečku (např. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => '',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             '',
@@ -4207,6 +4207,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '',
+        'No permission!' => '',
         'Never' => 'Nikdy',
         'Every Day' => 'Každý den',
         'Every Week' => 'Každý týden',
@@ -4231,7 +4232,6 @@ sub Data {
         'after the appointment has been started' => '',
         'before the appointment ends' => '',
         'after the appointment has been ended' => '',
-        'No permission!' => '',
         'Cannot delete ticket appointment!' => '',
         'No permissions!' => '',
 
@@ -4638,6 +4638,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'Databáze obsahuje data - měla by být prázdná.',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             '',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Chyba: Nastavte prosím hodnotu innodb_redo_log_capacity v databázi alespoň na %s MB (aktuální: %s MB, doporučeno: %s MB). Další informace naleznete na %s.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5060,10 +5062,8 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => '',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
-            '',
+            'Tato e-mailová adresa se již používá pro jiného zákaznického uživatele.',
 
         # Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
         'before/after' => 'před/po',
@@ -5229,6 +5229,9 @@ sub Data {
             '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'Kapacita redo logu InnoDB',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'Nastavení innodb_redo_log_capacity musí být alespoň 256 MB.',
         'InnoDB Log File Size' => 'Velikost InnoDB logu',
         'The setting innodb_log_file_size must be at least 256 MB.' => '',
 
@@ -5598,6 +5601,7 @@ sub Data {
             'Tato emailová adresa již existuje. Prosím přihlašte se nebo vyresetujte své heslo.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Tato emailová adresa nemá povolení pro registraci. Prosím kontaktute technickou podporu.',
+        'Could not create account. Please try again later.' => 'Účet se nepodařilo vytvořit. Zkuste to prosím později.',
         'Added via Customer Panel (%s)' => '',
         'Customer user can\'t be added!' => 'Uživatel zákazníka nemůže být přidán!',
         'Can\'t send account info!' => '',
@@ -5983,6 +5987,8 @@ sub Data {
             '',
         'Maximum Number of a calendar shown in a dropdown.' => '',
         'Define the start day of the week for the date picker.' => '',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Určuje, zda má výchozí datum čekání založené na Ticket::Frontend::PendingDiffTime přeskakovat dny, které jsou svátky nebo v tomto kalendáři nemají pracovní dobu.',
         'Adds the permanent vacation days.' => '',
         'Adds the one time vacation days.' => '',
         'Defines the hours and week days to count the working time.' => '',
@@ -7866,6 +7872,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'Předpony adres URL HTTPS, které může mapování XSLT načíst pomocí xsl:import, xsl:include nebo document(). Každá položka musí začínat řetězcem https:// a porovnává se přesně, včetně velikosti písmen, se začátkem požadované adresy URL. Předpona hostitele by měla končit lomítkem, například https://znuny.de/. Předpona může také označovat jeden prostředek, například https://blabla.com/xslt/onlythisfile.txt. Prázdný seznam zakazuje všechny síťové adresy URL. Položky, které nezačínají řetězcem https://, se ignorují.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8096,6 +8104,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Určuje pole zákaznického uživatele, která samoregistrace přijímá z požadavku. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword a ValidID se z požadavku nikdy nepřebírají.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Maximální počet pokusů o samoregistraci na IP adresu v rámci okna omezení. Hodnotou 0 omezení vypnete.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Časové okno v sekundách pro omezení samoregistrace. Pokusy v tomto okně se započítávají do maxima.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'neplatný-dočasně',
@@ -8544,6 +8558,7 @@ sub Data {
             '',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Žádná pracovní doba',
         'Open date selection' => 'Otevři kalendář',
         'Invalid date (need a future date)!' => 'Nesprávne datum (musí být v budoucnosti)',
         'Invalid date (need a past date)!' => 'Neplatné datum (je třeba datum v minulosti)!',
@@ -9559,6 +9574,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

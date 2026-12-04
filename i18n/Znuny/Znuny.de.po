@@ -3304,8 +3304,8 @@ msgid "Controller mapping for Invoker"
 msgstr "Controller-Mapping für Invoker"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr "Der Controller, an den der Invoker Anfragen senden soll. Variablen, die mit einem ':' markiert sind, werden durch den Datenwert ersetzt und mit der Anfrage übergeben. (z.B.: /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "Der Controller, an den der Invoker Anfragen senden soll. Variablen, die mit einem ':' markiert sind, werden aus den ausgehenden Daten nach dem Mapping (falls konfiguriert) ersetzt. Verschachtelte Felder verwenden einen Punkt (z. B. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13687,7 +13687,7 @@ msgstr "Diese Einstellung kann in den Benutzereinstellungen überschrieben werde
 msgid "Customer user \"%s\" already exists."
 msgstr "Kundenbenutzer \"%s\" existiert bereits."
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
 msgstr "Diese E-Mail-Adresse wird bereits für einen anderen Kundenbenutzer verwendet."
 
@@ -25895,4 +25895,52 @@ msgstr "Admin-Handbuch anzeigen"
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "Erneutes Senden für diesen Artikel nicht möglich!"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "Definiert, ob das standardmäßige Warten-bis-Datum basierend auf Ticket::Frontend::PendingDiffTime Tage überspringen soll, die Feiertage sind oder in diesem Kalender keine Arbeitszeiten haben."
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "Keine Arbeitszeiten"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr "Kopiert passende E-Mail-Follow-Up-Artikel in direkt verknüpfte Eltern-Tickets."
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr "Definiert geordnete Regeln zum Kopieren von E-Mail-Follow-Up-Artikeln in Eltern-Tickets. Die Verarbeitung wird nach der ersten passenden Regel beendet."
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "Fehler: Bitte erhöhen Sie den Wert für innodb_redo_log_capacity in Ihrer Datenbank-Konfiguration auf mindestens %s MB (aktuell: %s MB, empfohlen: %s MB). Mehr Informationen finden Sie unter %s."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "Kapazität des InnoDB-Redo-Logs"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "Die Einstellung innodb_redo_log_capacity muss mindestens 256 MB betragen."
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "Konto konnte nicht angelegt werden. Bitte versuchen Sie es später erneut."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "Legt die Kundenbenutzerfelder fest, die bei der Selbstregistrierung aus der Anfrage übernommen werden. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword und ValidID werden niemals aus der Anfrage übernommen."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "Maximale Anzahl an Selbstregistrierungsversuchen pro IP-Adresse innerhalb des Rate-Limit-Zeitfensters. Auf 0 setzen, um das Rate Limiting zu deaktivieren."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "Zeitfenster in Sekunden für das Rate Limiting bei der Selbstregistrierung. Versuche innerhalb dieses Zeitfensters werden gegen das Maximum gezählt."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "HTTPS-URL-Präfixe, die ein XSLT-Mapping mit xsl:import, xsl:include oder document() laden darf. Jeder Eintrag muss mit https:// beginnen und wird exakt, einschließlich Groß- und Kleinschreibung, mit dem Anfang der angeforderten URL verglichen. Ein Host-Präfix sollte mit einem Schrägstrich enden, zum Beispiel https://znuny.de/. Ein Präfix kann auch eine einzelne Ressource benennen, zum Beispiel https://blabla.com/xslt/onlythisfile.txt. Eine leere Liste untersagt jede Netzwerk-URL. Einträge, die nicht mit https:// beginnen, werden ignoriert."
 

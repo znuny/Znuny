@@ -26,7 +26,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%M/%D/%Y';
     $Self->{DateInputFormat}     = '%M/%D/%Y';
     $Self->{DateInputFormatLong} = '%M/%D/%Y - %T';
-    $Self->{Completeness}        = 0.454866688082236;
+    $Self->{Completeness}        = 0.455740859525337;
 
     # csv separator
     $Self->{Separator}         = ',';
@@ -1199,8 +1199,8 @@ sub Data {
             'Повний шлях у файловій системі до директорії сертифікаційної авторизації де зберігаються СА сертифікати.',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => 'наприклад /opt/otrs/var/certificates/SOAP/CA',
         'Controller mapping for Invoker' => 'Відображення контролера для активатора.',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            'Контролер, якому активатор має посилати запити. Змінні, позначені як \':\' будуть замінені на значення даних та передаватись разом із запитом. (наприклад /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'Контролер, якому активатор має посилати запити. Змінні, позначені \':\', замінюються з вихідних даних після відображення (якщо його налаштовано). Вкладені поля використовують крапку (наприклад /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => 'Чинна команда запиту для активатора',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             'Конкретна HTTP команда  що буде використовуватись для запитів з цим активатором (необов\'язково).',
@@ -4201,6 +4201,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Подія не знайдена!',
+        'No permission!' => 'Немає повноважень!',
         'Never' => 'Ніколи',
         'Every Day' => 'Щодня',
         'Every Week' => 'Щотижня',
@@ -4225,7 +4226,6 @@ sub Data {
         'after the appointment has been started' => 'після початку події',
         'before the appointment ends' => 'перед завершенням події',
         'after the appointment has been ended' => 'після завершення події',
-        'No permission!' => 'Немає повноважень!',
         'Cannot delete ticket appointment!' => 'Не можливо видалити подію заявки',
         'No permissions!' => 'Немає повновавжень!',
 
@@ -4632,6 +4632,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'База даних уже містить дані — вона має бути пуста!',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             'Помилка: Будь ласка, переконайтеся в тому. що ваша база даних приймає пакунки розміром завбільшки %s МБ (в даний час приймаються пакунки за розміром до %s МБ). Будь ласка адаптуйте установку max_allowed_packet вашої бази даних, щоб уникнути помилок.',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Помилка: Будь ласка, встановіть значення для innodb_redo_log_capacity вашої бази даних, принаймні %s МБ (зараз: %s МБ, рекомендовано: %s МБ). Для отримання додаткової інформації, будь ласка, перегляньте %s.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Помилка: Будь ласка, встановіть значення для innodb_log_file_size вашої бази даних, принаймні %s МБ (зараз: %s МБ, рекомендовано: %s МБ). Для отримання додаткової інформації, будь ласка, перегляньте %s.',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5054,8 +5056,6 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => 'Клієнт "%s" вже існує.',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
             'Ця адреса поштової скриньки вже використана іншим клієнтом.',
 
@@ -5223,6 +5223,9 @@ sub Data {
             '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'Ємність redo-журналу InnoDB',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'Налаштування innodb_redo_log_capacity має бути, принаймні, 256 МБ.',
         'InnoDB Log File Size' => 'Розмір файлу журналу InnoDB',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'Налаштування innodb_log_file_size має бути, принаймні, 256 МБ.',
 
@@ -5592,6 +5595,7 @@ sub Data {
             'Ця електронна адреса вже існує. Будь ласка, увійдіть або скиньте пароль.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Цю адреса електронної пошти не можна зареєструвати. Будь ласка, зв\'яжіться з підтримкою.',
+        'Could not create account. Please try again later.' => 'Не вдалося створити обліковий запис. Спробуйте пізніше.',
         'Added via Customer Panel (%s)' => '',
         'Customer user can\'t be added!' => '',
         'Can\'t send account info!' => '',
@@ -5977,6 +5981,8 @@ sub Data {
             '',
         'Maximum Number of a calendar shown in a dropdown.' => '',
         'Define the start day of the week for the date picker.' => '',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Визначає, чи повинна дата очікування за замовчуванням на основі Ticket::Frontend::PendingDiffTime пропускати дні, які є святами або не мають робочих годин у цьому календарі.',
         'Adds the permanent vacation days.' => '',
         'Adds the one time vacation days.' => '',
         'Defines the hours and week days to count the working time.' => '',
@@ -7860,6 +7866,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'Префікси URL-адрес HTTPS, які зіставлення XSLT може завантажувати за допомогою xsl:import, xsl:include або document(). Кожен запис має починатися з https:// і порівнюється точно, включно з регістром, із початком запитаної URL-адреси. Префікс вузла має закінчуватися скісною рискою, наприклад https://znuny.de/. Префікс також може називати один ресурс, наприклад https://blabla.com/xslt/onlythisfile.txt. Порожній список забороняє будь-яку мережеву URL-адресу. Записи, які не починаються з https://, ігноруються.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8090,6 +8098,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Визначає поля користувача клієнта, які самореєстрація приймає із запиту. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword і ValidID ніколи не беруться із запиту.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Максимальна кількість спроб самореєстрації з однієї IP-адреси в межах вікна обмеження. Встановіть 0, щоб вимкнути обмеження.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Часове вікно в секундах для обмеження самореєстрації. Спроби в цьому вікні зараховуються до максимуму.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'тимчасово недійсний',
@@ -8538,6 +8552,7 @@ sub Data {
             '',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Немає робочих годин',
         'Open date selection' => 'Відкрити вибір дати',
         'Invalid date (need a future date)!' => 'Неправильна дата (треба вказати дату у майбутньому)!',
         'Invalid date (need a past date)!' => 'Неправильна дата (треба вказати дату у минулому)!',
@@ -9553,6 +9568,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

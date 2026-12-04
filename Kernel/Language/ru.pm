@@ -37,7 +37,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.85239318984902;
+    $Self->{Completeness}        = 0.852629890955741;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -1210,8 +1210,8 @@ sub Data {
             'Полный путь к каталогу certification authority, в котором хранятся CA certificates. ',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => 'например, /opt/otrs/var/certificates/SOAP/CA',
         'Controller mapping for Invoker' => 'Controller mapping для Invoker',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            'Контроллер, на который invoker должен отправлять запросы. Переменные, помеченные \':\', будут заменены значением и переданы вместе с запросом. (например, /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'Контроллер, на который invoker должен отправлять запросы. Переменные, помеченные \':\', заменяются из исходящих данных после сопоставления (если оно настроено). Вложенные поля используют точку (например, /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => 'Допустимая команда запроса для Invoker',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             'Конкретная команда HTTP для использования в запросах этого Invoker (необязательна).',
@@ -4212,6 +4212,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Мероприятия не найдены!',
+        'No permission!' => 'Нет прав доступа!',
         'Never' => 'Никогда',
         'Every Day' => 'Каждый день',
         'Every Week' => 'Каждую неделю',
@@ -4236,7 +4237,6 @@ sub Data {
         'after the appointment has been started' => 'после начала мероприятия',
         'before the appointment ends' => 'до окончания мероприятия',
         'after the appointment has been ended' => 'после окончания мероприятия',
-        'No permission!' => 'Нет прав доступа!',
         'Cannot delete ticket appointment!' => 'Невозможно удалить мероприятие заявки!',
         'No permissions!' => 'Нет прав доступа!',
 
@@ -4643,6 +4643,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'В базе данных уже есть данные. Она должна быть пустой!',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             'Ошибка: Убедитесь что ваша СУБД принимает пакеты размером больше %s MB (текущее значение размера пакета - до %s MB). Измените значение параметра max_allowed_packet для вашей СУБД во избежание ошибок.',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Ошибка: Установите значение параметра innodb_redo_log_capacity для вашей СУБД по крайней мере %s MB (текущее: %s MB, рекомендуемое: %s MB). Более подробно смотрите в %s.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Ошибка: Установите значение параметра  innodb_log_file_size для вашей СУБД по крайней мере %s MB (текущее: %s MB, рекомендуемое: %s MB) Более подробно смотрите в %s.',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5065,8 +5067,6 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => 'Клиент "%s" уже существует.',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
             'Этот адрес электронной почты уже используется другим клиентом.',
 
@@ -5234,6 +5234,9 @@ sub Data {
             'Найдены таблицы в кодировке, отличной от utf8.',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'Ёмкость журнала повторов InnoDB',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'Значение параметра innodb_redo_log_capacity должно быть не менее 256 МБ.',
         'InnoDB Log File Size' => 'Размер файла журнала InnoDB ',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'Значение параметра innodb_log_file_size должно быть больше 256 МВ.',
 
@@ -5603,6 +5606,7 @@ sub Data {
             'Такой адрес электронной почты уже существует. Пожалуйста, войдите, или сбросьте свой пароль.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Этот адрес почты не разрешен для регистрации. Обратитесь к персоналу поддержки.',
+        'Could not create account. Please try again later.' => 'Не удалось создать учётную запись. Повторите попытку позже.',
         'Added via Customer Panel (%s)' => 'Добавлено через Customer Panel/Панель клиента (%s)',
         'Customer user can\'t be added!' => 'Невозможно добавить клиента!',
         'Can\'t send account info!' => 'Не удается отправить информацию аккаунта!',
@@ -5988,6 +5992,8 @@ sub Data {
             'Если включено, пользователи, еще не выбравшие временную зону, будут уведомлены сделать это. Примечание: Уведомление будет показано если (1) пользователь еще не выбрал временную зону и (2) OTRSTimeZone совпадает с UserDefaultTimeZone и (3) они не установлены в UTC.',
         'Maximum Number of a calendar shown in a dropdown.' => '',
         'Define the start day of the week for the date picker.' => 'Укажите первый день недели для использовании при выборе даты',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Определяет, должна ли дата ожидания по умолчанию на основе Ticket::Frontend::PendingDiffTime пропускать дни, которые являются праздниками или не имеют рабочих часов в этом календаре.',
         'Adds the permanent vacation days.' => 'Добавляет постоянные дни отпуска.',
         'Adds the one time vacation days.' => 'Добавляет одноразовые дни отпуска.',
         'Defines the hours and week days to count the working time.' => 'Задает часы и дни недели для подсчета рабочего времени',
@@ -7871,6 +7877,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'Префиксы URL-адресов HTTPS, которые сопоставление XSLT может загружать с помощью xsl:import, xsl:include или document(). Каждая запись должна начинаться с https:// и сравнивается точно, включая регистр, с началом запрошенного URL. Префикс узла должен заканчиваться косой чертой, например https://znuny.de/. Префикс может также указывать один ресурс, например https://blabla.com/xslt/onlythisfile.txt. Пустой список запрещает любой сетевой URL. Записи, которые не начинаются с https://, игнорируются.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8101,6 +8109,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Определяет поля пользователя клиента, которые саморегистрация принимает из запроса. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword и ValidID никогда не берутся из запроса.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Максимальное число попыток саморегистрации с одного IP-адреса в пределах окна ограничения. Установите 0, чтобы отключить ограничение.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Временное окно в секундах для ограничения саморегистрации. Попытки в этом окне учитываются в максимуме.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'временно недействительный',
@@ -8549,6 +8563,7 @@ sub Data {
             'Вы действительно желаете вернуть эту настройку к ее историческому значению?',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Нет рабочих часов',
         'Open date selection' => 'Открыть выбор даты',
         'Invalid date (need a future date)!' => 'Некорректная дата (нужна дата в будущем)!',
         'Invalid date (need a past date)!' => 'Некорректная дата (нужна дата в прошлом)!',
@@ -9575,6 +9590,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

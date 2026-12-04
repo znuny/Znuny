@@ -25,7 +25,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D/%M/%Y';
     $Self->{DateInputFormat}     = '%D/%M/%Y';
     $Self->{DateInputFormatLong} = '%D/%M/%Y - %T';
-    $Self->{Completeness}        = 0.736427883070993;
+    $Self->{Completeness}        = 0.736850545221296;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -1198,8 +1198,8 @@ sub Data {
             'La ruta completa del directorio de la autoridad de certificación donde se almacenan los certificados de CA en el sistema de archivos.',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => 'p.e. /opt/otrs/var/certificates/SOAP/CA',
         'Controller mapping for Invoker' => 'Mapeo del Controlador para el Invocador',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            'El controlador al que el invocador debe enviar solicitudes. Las variables marcadas con un \':\' serán reemplazadas por el valor de los datos y pasadas junto con la solicitud. (por ejemplo, / Ticket /: TicketID? UserLogin =: UserLogin & Password =: Password).',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'El controlador al que el invocador debe enviar solicitudes. Las variables marcadas con \':\' se sustituyen a partir de los datos salientes después del mapeo (si está configurado). Los campos anidados usan un punto (por ejemplo /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => 'Petición de comando válida para el Invocador',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             'Un comando HTTP específico a usar en las peticiones con este invocador (opcional).',
@@ -4200,6 +4200,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'La cita no fue encontrada!',
+        'No permission!' => 'No tiene permisos!',
         'Never' => 'Nunca',
         'Every Day' => 'Cada Día',
         'Every Week' => 'Cada Semana',
@@ -4224,7 +4225,6 @@ sub Data {
         'after the appointment has been started' => 'después de que la cita halla iniciado',
         'before the appointment ends' => 'antes de que termine la cita',
         'after the appointment has been ended' => 'después de que la cita halla finalizado',
-        'No permission!' => 'No tiene permisos!',
         'Cannot delete ticket appointment!' => 'La cita no puede ser borrada!',
         'No permissions!' => 'No tiene permisos!',
 
@@ -4631,6 +4631,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'La Base de datos ya contiene datos - debe estar vacía!',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             '',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Error: establezca el valor de innodb_redo_log_capacity en su base de datos en al menos %s MB (actual: %s MB, recomendado: %s MB). Para obtener más información, consulte %s.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5053,8 +5055,6 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => 'El usuario del cliente "%s" ya existe.',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
             'Esta cuenta de correo electrónico se encuentra actualmente en uso por otro usuario del cliente.',
 
@@ -5222,6 +5222,9 @@ sub Data {
             'Se encontraron tablas que no tienen \'utf8\' como charset.',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'Capacidad del redo log de InnoDB',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'La variable \'innodb_redo_log_capacity\' debe ser de al menos 256 MB.',
         'InnoDB Log File Size' => 'Tamaño del Archivo Log de InnoDB',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'La variable \'innodb_log_file_size\' debe ser de al menos 256 MB.',
 
@@ -5591,6 +5594,7 @@ sub Data {
             'Esta dirección de correo ya existe. Por favor inicie su sesión o reestablezca su contraseña.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Esta dirección de email no se puede usar para registrarse. Por favor contacte al personal de soporte.',
+        'Could not create account. Please try again later.' => 'No se pudo crear la cuenta. Inténtelo de nuevo más tarde.',
         'Added via Customer Panel (%s)' => '',
         'Customer user can\'t be added!' => '¡El usuario del cliente no puede ser agregado!',
         'Can\'t send account info!' => '',
@@ -5976,6 +5980,8 @@ sub Data {
             '',
         'Maximum Number of a calendar shown in a dropdown.' => 'Número máximo de un calendario que se muestra en un desplegable.',
         'Define the start day of the week for the date picker.' => 'Define el día inicial de la para el selector de fecha.',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Define si la fecha de espera predeterminada basada en Ticket::Frontend::PendingDiffTime debe omitir los días que son feriados o que no tienen horario laboral en este calendario.',
         'Adds the permanent vacation days.' => 'Agregue los días de vacaciones permanentes.',
         'Adds the one time vacation days.' => 'Agregue los días de vacaciones.',
         'Defines the hours and week days to count the working time.' => 'Define las horas y los días laborales de la semana.',
@@ -7859,6 +7865,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'Prefijos de URL HTTPS que una asignación XSLT puede cargar con xsl:import, xsl:include o document(). Cada entrada debe comenzar por https:// y se compara exactamente, incluidas las mayúsculas y minúsculas, con el inicio de la URL solicitada. Un prefijo de host debe terminar con una barra, por ejemplo https://znuny.de/. Un prefijo también puede nombrar un único recurso, por ejemplo https://blabla.com/xslt/onlythisfile.txt. Una lista vacía deniega todas las URL de red. Las entradas que no comienzan por https:// se ignoran.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8089,6 +8097,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Define los campos de usuario cliente que el autorregistro acepta de la petición. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword y ValidID nunca se toman de la petición.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Número máximo de intentos de autorregistro permitidos por dirección IP dentro del intervalo de limitación. Establezca 0 para desactivar la limitación.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Intervalo de tiempo en segundos para la limitación del autorregistro. Los intentos dentro de este intervalo se cuentan para el máximo.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'temporalmente-inválido',
@@ -8537,6 +8551,7 @@ sub Data {
             '¿Realmente desea revertir esta configuración a su valor histórico?',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Sin horario laboral',
         'Open date selection' => 'Abrir fecha seleccionada',
         'Invalid date (need a future date)!' => '¡Fecha inválida (se requiere una fecha futura)!',
         'Invalid date (need a past date)!' => '¡Fecha inválida (debe ser anterior)!',
@@ -9563,6 +9578,7 @@ Tu Equipo de Soporte
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

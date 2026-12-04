@@ -32,7 +32,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%Y.%M.%D';
     $Self->{DateInputFormat}     = '%Y.%M.%D';
     $Self->{DateInputFormatLong} = '%Y.%M.%D - %T';
-    $Self->{Completeness}        = 0.916318663668487;
+    $Self->{Completeness}        = 0.916452854393842;
 
     # csv separator
     $Self->{Separator}         = '';
@@ -1205,8 +1205,8 @@ sub Data {
             '认证机构目录的完整路径，文件系统中存储CA证书的地方。',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => '例如：/opt/otrs/var/certificates/SOAP/CA',
         'Controller mapping for Invoker' => '调用程序的控制器映射',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            '控制器接受调用程序发送的请求。以“:“作为标记的变量将被数据值和其它传递参数替换。',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            '调用程序应向其发送请求的控制器。以 \':\' 标记的变量会在映射之后（如果已配置）从出站数据中替换。嵌套字段使用点号（例如 /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password）。',
         'Valid request command for Invoker' => '调用程序有效的请求命令',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             '调用程序用于请求的特定的HTTP命令。',
@@ -4207,6 +4207,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '没有找到预约！',
+        'No permission!' => '没有权限！',
         'Never' => '永不',
         'Every Day' => '每天',
         'Every Week' => '每周',
@@ -4231,7 +4232,6 @@ sub Data {
         'after the appointment has been started' => '在预约开始后',
         'before the appointment ends' => '在预约结束前',
         'after the appointment has been ended' => '在预约结束后',
-        'No permission!' => '没有权限！',
         'Cannot delete ticket appointment!' => '不能删除工单预约！',
         'No permissions!' => '没有权限！',
 
@@ -4638,6 +4638,8 @@ sub Data {
         'Database already contains data - it should be empty!' => '数据库中已包含数据 - 应该清空它！',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             '错误：请确认你的数据库能够接收大于%sMB的数据包（目前能够接收的最大数据包为%sMB）。为了避免程序报错，请调整数据库max_allowed_packet参数。',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            '错误：请设置数据库参数innodb_redo_log_capacity至少为%s MB（当前：%s MB，推荐：%s MB），请参阅 %s 获取更多信息。',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '错误：请设置数据库参数innodb_log_file_size至少为%s MB（当前：%s MB，推荐：%s MB），请参阅 %s 获取更多信息。',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5060,8 +5062,6 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => '客户用户“%s”已经存在。',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
             '这个电子邮件地址已被其他客户用户使用。',
 
@@ -5229,6 +5229,9 @@ sub Data {
             '字符集没有设置成 \'utf8\'的表。',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'InnoDB重做日志容量',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            '参数innodb_redo_log_capacity必须设置为至少256MB。',
         'InnoDB Log File Size' => 'InnoDB日志文件大小',
         'The setting innodb_log_file_size must be at least 256 MB.' => '参数innodb_log_file_size必须设置为至少256MB。',
 
@@ -5598,6 +5601,7 @@ sub Data {
             '这个e-mail地址已经存在，请直接登录或重置密码。',
         'This email address is not allowed to register. Please contact support staff.' =>
             '这个email地址无法注册，请联系支持人员。',
+        'Could not create account. Please try again later.' => '无法创建账户。请稍后再试。',
         'Added via Customer Panel (%s)' => '通过客户界面已添加（%s）',
         'Customer user can\'t be added!' => '不能添加客户用户！',
         'Can\'t send account info!' => '不能发送帐户信息！',
@@ -5983,6 +5987,8 @@ sub Data {
             '如果启用，那么尚未选择时区的用户将被通知选择时区。 注意：如果（1）用户尚未选择时区，并且（2）OTRSTimeZone和UserDefaultTimeZone相同，（3）未设置为UTC，则不会显示通知。',
         'Maximum Number of a calendar shown in a dropdown.' => '一个日历显示在下拉选择框中的最大数字。',
         'Define the start day of the week for the date picker.' => '定义日期选择器中一周的起始日。',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            '定义基于 Ticket::Frontend::PendingDiffTime 的默认挂起日期是否应跳过节假日或此日历中没有工作时间的日期。',
         'Adds the permanent vacation days.' => '添加永久假期。',
         'Adds the one time vacation days.' => '添加一次性假期。',
         'Defines the hours and week days to count the working time.' => '定义每周天数和小时数，以便计算工作时间。',
@@ -7866,6 +7872,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'XSLT 映射可通过 xsl:import、xsl:include 或 document() 加载的 HTTPS URL 前缀。每一项都必须以 https:// 开头，并与所请求 URL 的开头进行精确比较（包括大小写）。主机前缀应以斜杠结尾，例如 https://znuny.de/。前缀也可以指定单个资源，例如 https://blabla.com/xslt/onlythisfile.txt。空列表会拒绝所有网络 URL。不以 https:// 开头的项会被忽略。',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8096,6 +8104,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            '定义自助注册从请求中接受的客户用户字段。UserLogin、UserCustomerID、UserCustomerIDs、UserPassword 和 ValidID 绝不会从请求中读取。',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            '在速率限制时间窗口内，每个 IP 地址允许的最大自助注册尝试次数。设为 0 可禁用速率限制。',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            '自助注册速率限制的时间窗口（秒）。此窗口内的尝试计入上限。',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => '暂时无效',
@@ -8544,6 +8558,7 @@ sub Data {
             '你确定要把这个设置恢复到它的历史值吗？',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => '无工作时间',
         'Open date selection' => '打开日历',
         'Invalid date (need a future date)!' => '无效的日期（需使用未来的日期）！',
         'Invalid date (need a past date)!' => '无效的日期（需使用过去的日期）！',
@@ -9569,6 +9584,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

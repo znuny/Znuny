@@ -3271,8 +3271,8 @@ msgid "Controller mapping for Invoker"
 msgstr ""
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr ""
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "Krmilnik, na katerega naj invoker pošilja zahteve. Spremenljivke, označene z ':', se zamenjajo iz odhodnih podatkov po preslikavi (če je nastavljena). Ugnezdena polja uporabljajo piko (npr. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13662,9 +13662,9 @@ msgstr ""
 msgid "Customer user \"%s\" already exists."
 msgstr ""
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
-msgstr ""
+msgstr "Ta e-poštni naslov se že uporablja za drugo stranko."
 
 #. Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
 msgid "before/after"
@@ -25801,4 +25801,52 @@ msgstr ""
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "Ponovno pošiljanje tega članka ni mogoče!"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "Določa, ali naj privzeti datum čakanja na podlagi Ticket::Frontend::PendingDiffTime preskoči dneve, ki so prazniki ali v tem koledarju nimajo delovnega časa."
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "Ni delovnega časa"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr ""
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr ""
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "Napaka: nastavite vrednost innodb_redo_log_capacity v podatkovni zbirki na vsaj %s MB (trenutno: %s MB, priporočeno: %s MB). Več informacij najdete na %s."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "Zmogljivost InnoDB redo dnevnika"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "Nastavitev innodb_redo_log_capacity mora biti vsaj 256 MB."
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "Računa ni bilo mogoče ustvariti. Poskusite znova pozneje."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "Določa polja uporabnika stranke, ki jih samoregistracija sprejme iz zahteve. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword in ValidID se iz zahteve nikoli ne preberejo."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "Največje število poskusov samoregistracije na naslov IP v oknu omejitve. Vrednost 0 izklopi omejitev."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "Časovno okno v sekundah za omejitev samoregistracije. Poskusi v tem oknu se štejejo v največje število."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "Predpone naslovov URL HTTPS, ki jih preslikava XSLT lahko naloži z xsl:import, xsl:include ali document(). Vsak vnos se mora začeti z https:// in se natančno, vključno z velikostjo črk, primerja z začetkom zahtevanega naslova URL. Predpona gostitelja naj se konča s poševnico, na primer https://znuny.de/. Predpona lahko poimenuje tudi en vir, na primer https://blabla.com/xslt/onlythisfile.txt. Prazen seznam zavrne vsak omrežni naslov URL. Vnosi, ki se ne začnejo z https://, se prezrejo."
 

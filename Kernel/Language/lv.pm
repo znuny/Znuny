@@ -25,7 +25,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.154673947960167;
+    $Self->{Completeness}        = 0.156350224502886;
 
     # csv separator
     $Self->{Separator}         = '';
@@ -1198,8 +1198,8 @@ sub Data {
             '',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => '',
         'Controller mapping for Invoker' => '',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            '',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'Kontrolieris, kuram invoker jānosūta pieprasījumi. Mainīgie, kas atzīmēti ar \':\', tiek aizstāti no izejošajiem datiem pēc kartēšanas (ja tā ir konfigurēta). Ligzdotie lauki izmanto punktu (piem. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => '',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             '',
@@ -4200,6 +4200,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '',
+        'No permission!' => '',
         'Never' => '',
         'Every Day' => '',
         'Every Week' => '',
@@ -4224,7 +4225,6 @@ sub Data {
         'after the appointment has been started' => '',
         'before the appointment ends' => '',
         'after the appointment has been ended' => '',
-        'No permission!' => '',
         'Cannot delete ticket appointment!' => '',
         'No permissions!' => '',
 
@@ -4631,6 +4631,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'Datubāze jau satur datus - tai jābūt tukšai!',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             '',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Kļūda: lūdzu, iestatiet datubāzē innodb_redo_log_capacity vērtību vismaz %s MB (pašreizējā: %s MB, ieteicamā: %s MB). Papildinformāciju skatiet šeit: %s.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5053,10 +5055,8 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => '',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
-            '',
+            'Šī e-pasta adrese jau tiek izmantota citam klientam.',
 
         # Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
         'before/after' => 'pirms/pēc',
@@ -5222,6 +5222,9 @@ sub Data {
             '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'InnoDB redo žurnāla ietilpība',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'Iestatījumam innodb_redo_log_capacity jābūt vismaz 256 MB.',
         'InnoDB Log File Size' => '',
         'The setting innodb_log_file_size must be at least 256 MB.' => '',
 
@@ -5591,6 +5594,7 @@ sub Data {
             '',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Šo e-pasta adresi nav atļauts reģistrēt. Lūdzu, sazinieties ar atbalsta personālu.',
+        'Could not create account. Please try again later.' => 'Kontu nevarēja izveidot. Lūdzu, mēģiniet vēlreiz vēlāk.',
         'Added via Customer Panel (%s)' => '',
         'Customer user can\'t be added!' => '',
         'Can\'t send account info!' => '',
@@ -5976,6 +5980,8 @@ sub Data {
             '',
         'Maximum Number of a calendar shown in a dropdown.' => '',
         'Define the start day of the week for the date picker.' => '',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Nosaka, vai Ticket::Frontend::PendingDiffTime balstītajam noklusējuma gaidīšanas datumam jāizlaiž dienas, kas ir svētku dienas vai kurām šajā kalendārā nav darba laika.',
         'Adds the permanent vacation days.' => '',
         'Adds the one time vacation days.' => '',
         'Defines the hours and week days to count the working time.' => '',
@@ -7859,6 +7865,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'HTTPS URL prefiksi, ko XSLT kartēšana drīkst ielādēt ar xsl:import, xsl:include vai document(). Katram ierakstam jāsākas ar https://, un tas tiek salīdzināts precīzi, ieskaitot reģistru, ar pieprasītā URL sākumu. Resursdatora prefiksam jābeidzas ar slīpsvītru, piemēram https://znuny.de/. Prefikss var nosaukt arī vienu resursu, piemēram https://blabla.com/xslt/onlythisfile.txt. Tukšs saraksts liedz visus tīkla URL. Ieraksti, kas nesākas ar https://, tiek ignorēti.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8089,6 +8097,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Nosaka klienta lietotāja laukus, ko pašreģistrācija pieņem no pieprasījuma. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword un ValidID nekad netiek ņemti no pieprasījuma.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Maksimālais pašreģistrācijas mēģinājumu skaits vienai IP adresei ierobežojuma logā. Iestatiet 0, lai izslēgtu ierobežojumu.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Laika logs sekundēs pašreģistrācijas ierobežojumam. Mēģinājumi šajā logā tiek ieskaitīti maksimumā.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'īslaicīgi nederīgs',
@@ -8537,6 +8551,7 @@ sub Data {
             '',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Nav darba laika',
         'Open date selection' => '',
         'Invalid date (need a future date)!' => '',
         'Invalid date (need a past date)!' => '',
@@ -9552,6 +9567,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

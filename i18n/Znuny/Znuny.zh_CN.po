@@ -3279,8 +3279,8 @@ msgid "Controller mapping for Invoker"
 msgstr "调用程序的控制器映射"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr "控制器接受调用程序发送的请求。以“:“作为标记的变量将被数据值和其它传递参数替换。"
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "调用程序应向其发送请求的控制器。以 ':' 标记的变量会在映射之后（如果已配置）从出站数据中替换。嵌套字段使用点号（例如 /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password）。"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13670,7 +13670,7 @@ msgstr "这个设置可以在用户偏好设置中被覆盖，但默认不会处
 msgid "Customer user \"%s\" already exists."
 msgstr "客户用户“%s”已经存在。"
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
 msgstr "这个电子邮件地址已被其他客户用户使用。"
 
@@ -25814,4 +25814,52 @@ msgstr ""
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "无法重发此信件！"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "定义基于 Ticket::Frontend::PendingDiffTime 的默认挂起日期是否应跳过节假日或此日历中没有工作时间的日期。"
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "无工作时间"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr ""
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr ""
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "错误：请设置数据库参数innodb_redo_log_capacity至少为%s MB（当前：%s MB，推荐：%s MB），请参阅 %s 获取更多信息。"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "InnoDB重做日志容量"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "参数innodb_redo_log_capacity必须设置为至少256MB。"
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "无法创建账户。请稍后再试。"
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "定义自助注册从请求中接受的客户用户字段。UserLogin、UserCustomerID、UserCustomerIDs、UserPassword 和 ValidID 绝不会从请求中读取。"
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "在速率限制时间窗口内，每个 IP 地址允许的最大自助注册尝试次数。设为 0 可禁用速率限制。"
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "自助注册速率限制的时间窗口（秒）。此窗口内的尝试计入上限。"
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "XSLT 映射可通过 xsl:import、xsl:include 或 document() 加载的 HTTPS URL 前缀。每一项都必须以 https:// 开头，并与所请求 URL 的开头进行精确比较（包括大小写）。主机前缀应以斜杠结尾，例如 https://znuny.de/。前缀也可以指定单个资源，例如 https://blabla.com/xslt/onlythisfile.txt。空列表会拒绝所有网络 URL。不以 https:// 开头的项会被忽略。"
 

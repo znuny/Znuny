@@ -3270,8 +3270,8 @@ msgid "Controller mapping for Invoker"
 msgstr ""
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr ""
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "הבקר שאליו ה-invoker צריך לשלוח בקשות. משתנים המסומנים ב-':' מוחלפים מתוך הנתונים היוצאים לאחר המיפוי (אם הוגדר). שדות מקוננים משתמשים בנקודה (לדוגמה /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13661,9 +13661,9 @@ msgstr ""
 msgid "Customer user \"%s\" already exists."
 msgstr ""
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
-msgstr ""
+msgstr "כתובת דוא\"ל זו כבר בשימוש עבור משתמש לקוח אחר."
 
 #. Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
 msgid "before/after"
@@ -25800,4 +25800,52 @@ msgstr ""
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "שליחה מחדש אינה אפשרית עבור מאמר זה!"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "מגדיר אם תאריך ברירת המחדל של המתנה המבוסס על Ticket::Frontend::PendingDiffTime צריך לדלג על ימים שהם חגים או שאין להם שעות עבודה בלוח שנה זה."
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "אין שעות עבודה"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr ""
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr ""
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "שגיאה: נא להגדיר את הערך של innodb_redo_log_capacity בבסיס הנתונים ללפחות %s MB (נוכחי: %s MB, מומלץ: %s MB). למידע נוסף, עיינו ב-%s."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "קיבולת יומן ה-redo של InnoDB"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "ההגדרה innodb_redo_log_capacity חייבת להיות לפחות 256 MB."
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "לא ניתן ליצור את החשבון. נסו שוב מאוחר יותר."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "מגדיר את שדות משתמש הלקוח שרישום עצמי מקבל מהבקשה. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword ו-ValidID לעולם אינם נלקחים מהבקשה."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "המספר המרבי של ניסיונות רישום עצמי לכתובת IP בחלון ההגבלה. הגדירו 0 כדי לבטל את ההגבלה."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "חלון זמן בשניות להגבלת הרישום העצמי. ניסיונות בחלון זה נספרים למקסימום."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "קידומות כתובת HTTPS שמיפוי XSLT רשאי לטעון באמצעות xsl:import, xsl:include או document(). כל רשומה חייבת להתחיל ב-https:// והיא מושווית בדיוק, כולל רישיות, לתחילת הכתובת המבוקשת. קידומת מארח צריכה להסתיים בלוכסן, לדוגמה https://znuny.de/. קידומת יכולה גם לציין משאב יחיד, לדוגמה https://blabla.com/xslt/onlythisfile.txt. רשימה ריקה דוחה כל כתובת רשת. רשומות שאינן מתחילות ב-https:// אינן נלקחות בחשבון."
 

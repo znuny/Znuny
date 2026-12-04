@@ -11,6 +11,7 @@ package Kernel::Modules::AgentTicketActionCommon;
 
 use strict;
 use warnings;
+use utf8;
 
 use Kernel::System::EmailParser;
 use Kernel::System::VariableCheck qw(:all);
@@ -34,6 +35,8 @@ sub new {
     {
         $Self->{LoadedFormDraftID} = $Kernel::OM->Get('Kernel::System::Web::Request')->LoadFormDraft(
             FormDraftID => $Kernel::OM->Get('Kernel::System::Web::Request')->GetParam( Param => 'FormDraftID' ),
+            ObjectType  => 'Ticket',
+            ObjectID    => $Self->{TicketID},
             UserID      => $Self->{UserID},
         );
     }
@@ -1342,6 +1345,8 @@ sub Run {
             $GetParam{FormDraftID}
             && !$Kernel::OM->Get('Kernel::System::FormDraft')->FormDraftDelete(
                 FormDraftID => $GetParam{FormDraftID},
+                ObjectType  => 'Ticket',
+                ObjectID    => $Self->{TicketID},
                 UserID      => $Self->{UserID},
             )
             )
@@ -2377,10 +2382,11 @@ sub _Mask {
                     YearPeriodFuture => 5,
                     DiffTime         => $ConfigObject->Get('Ticket::Frontend::PendingDiffTime')
                         || 0,
-                    Class                => $Param{DateInvalid} || ' ',
-                    Validate             => 1,
-                    ValidateDateInFuture => 1,
-                    Calendar             => $Calendar,
+                    Class                      => $Param{DateInvalid} || ' ',
+                    Validate                   => 1,
+                    ValidateDateInFuture       => 1,
+                    PendingSkipUnavailableDays => 1,
+                    Calendar                   => $Calendar,
                 );
 
                 $LayoutObject->Block(

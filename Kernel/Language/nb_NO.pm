@@ -34,7 +34,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.385640860905879;
+    $Self->{Completeness}        = 0.386946760744067;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -1207,8 +1207,8 @@ sub Data {
             '',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => '',
         'Controller mapping for Invoker' => '',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            '',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'Kontrolleren som invokeren skal sende forespørsler til. Variabler merket med \':\' erstattes fra utgående data etter mapping (hvis det er konfigurert). Nøstede felt bruker punktum (f.eks. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => '',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             '',
@@ -4209,6 +4209,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '',
+        'No permission!' => '',
         'Never' => 'Aldri',
         'Every Day' => 'Hver dag',
         'Every Week' => 'Hver uke',
@@ -4233,7 +4234,6 @@ sub Data {
         'after the appointment has been started' => 'etter at avtalen har begynt',
         'before the appointment ends' => 'før avtalen slutter',
         'after the appointment has been ended' => 'etter at avtalen er slutt',
-        'No permission!' => '',
         'Cannot delete ticket appointment!' => '',
         'No permissions!' => '',
 
@@ -4640,6 +4640,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'Databasen inneholder allerede data - den må være tom!',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             '',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Feil: sett verdien for innodb_redo_log_capacity i databasen til minst %s MB (nåværende: %s MB, anbefalt: %s MB). Se %s for mer informasjon.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5062,10 +5064,8 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => '',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
-            '',
+            'Denne e-postadressen er allerede i bruk for en annen kunde-bruker.',
 
         # Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
         'before/after' => 'før/etter',
@@ -5231,6 +5231,9 @@ sub Data {
             '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'InnoDB redo-loggkapasitet',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'Innstillingen \'innodb_redo_log_capacity\' må minst være 256 MB.',
         'InnoDB Log File Size' => 'InnoDB logfilstørrelse',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'Innstillingen \'innodb_log_file_size\' må minst være 256 MB.',
 
@@ -5600,6 +5603,7 @@ sub Data {
             'Epostadressen finnes allerede. Vennligst logg inn eller nullstill passordet ditt.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Denne epostadressen er ikke tillatt å registrere. Kontakt brukerstøtten.',
+        'Could not create account. Please try again later.' => 'Kontoen kunne ikke opprettes. Prøv igjen senere.',
         'Added via Customer Panel (%s)' => '',
         'Customer user can\'t be added!' => '',
         'Can\'t send account info!' => '',
@@ -5985,6 +5989,8 @@ sub Data {
             '',
         'Maximum Number of a calendar shown in a dropdown.' => '',
         'Define the start day of the week for the date picker.' => 'Setter dag for ukestart i datovelgeren.',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Definerer om standarddatoen for venting basert på Ticket::Frontend::PendingDiffTime skal hoppe over dager som er helligdager, eller som ikke har arbeidstid i denne kalenderen.',
         'Adds the permanent vacation days.' => '',
         'Adds the one time vacation days.' => '',
         'Defines the hours and week days to count the working time.' => 'Definerer timer og ukedager som telles som arbeidstid.',
@@ -7868,6 +7874,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'HTTPS-URL-prefikser som en XSLT-tilordning kan laste med xsl:import, xsl:include eller document(). Hver oppføring må starte med https:// og sammenlignes nøyaktig, inkludert store og små bokstaver, med starten av den forespurte URL-en. Et vertsprefiks bør slutte med en skråstrek, for eksempel https://znuny.de/. Et prefiks kan også navngi én ressurs, for eksempel https://blabla.com/xslt/onlythisfile.txt. En tom liste avviser alle nettverks-URL-er. Oppføringer som ikke starter med https://, ignoreres.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8098,6 +8106,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Angir kundebroukerfeltene som selvregistrering godtar fra forespørselen. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword og ValidID hentes aldri fra forespørselen.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Maksimalt antall selvregistreringsforsøk per IP-adresse innenfor begrensningsvinduet. Sett til 0 for å slå av begrensningen.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Tidsvindu i sekunder for begrensning av selvregistrering. Forsøk innenfor dette vinduet telles mot maksimum.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'midlertidig ugyldig',
@@ -8546,6 +8560,7 @@ sub Data {
             '',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Ingen arbeidstid',
         'Open date selection' => 'Åpne datovelger',
         'Invalid date (need a future date)!' => 'Ugyldig dato (må være i fremtiden)',
         'Invalid date (need a past date)!' => 'Ugyldig dato (må være tilbake i tid)',
@@ -9561,6 +9576,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

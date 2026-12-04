@@ -3269,8 +3269,8 @@ msgid "Controller mapping for Invoker"
 msgstr "호출자에 대한 컨트롤러 매핑"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr "호출자가 요청을 보내야하는 컨트롤러. ':'로 표시된 변수는 데이터 값으로 대체되고 요청과 함께 전달됩니다. (예 : / Ticket / : TicketID? UserLogin = : UserLogin & Password = : Password)."
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "호출자가 요청을 보내야 하는 컨트롤러. ':'로 표시된 변수는 매핑 이후(설정된 경우) 나가는 데이터에서 바뀝니다. 중첩 필드는 점을 사용합니다(예: /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13660,7 +13660,7 @@ msgstr "이 설정은 사용자 기본 설정에서 무시될 수 있지만 기�
 msgid "Customer user \"%s\" already exists."
 msgstr "고객 사용자 \"%s\"이 이미 있습니다."
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
 msgstr "이 이메일 주소는 이미 다른 고객 사용자를 위해 사용 중입니다."
 
@@ -25812,4 +25812,52 @@ msgstr ""
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "이 기사는 다시 보낼 수 없습니다!"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "Ticket::Frontend::PendingDiffTime을 기준으로 한 기본 보류 날짜가 공휴일이거나 이 달력에 근무 시간이 없는 날을 건너뛸지 정의합니다."
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "근무 시간 없음"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr ""
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr ""
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "오류 : 데이터베이스의 innodb_redo_log_capacity 값을 최소 %s MB (현재 : %s MB, 권장 : %s MB)로 설정하십시오. 자세한 내용은 %s를보십시오."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "InnoDB Redo 로그 용량"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "innodb_redo_log_capacity 설정은 256MB 이상이어야합니다."
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "계정을 만들 수 없습니다. 나중에 다시 시도하십시오."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "자가 등록이 요청에서 받아들이는 고객 사용자 필드를 정의합니다. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, ValidID는 요청에서 가져오지 않습니다."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "속도 제한 시간 창 안에서 IP 주소당 허용되는 최대 자가 등록 시도 횟수. 0으로 설정하면 속도 제한을 끕니다."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "자가 등록 속도 제한의 시간 창(초). 이 창 안의 시도는 최대값에 포함됩니다."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "XSLT 매핑이 xsl:import, xsl:include 또는 document()로 불러올 수 있는 HTTPS URL 접두사입니다. 각 항목은 https://로 시작해야 하며, 대소문자를 포함하여 요청된 URL의 시작 부분과 정확히 비교됩니다. 호스트 접두사는 슬래시로 끝나야 합니다. 예: https://znuny.de/. 접두사는 하나의 리소스를 지정할 수도 있습니다. 예: https://blabla.com/xslt/onlythisfile.txt. 빈 목록은 모든 네트워크 URL을 거부합니다. https://로 시작하지 않는 항목은 무시됩니다."
 

@@ -28,7 +28,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.633633151300996;
+    $Self->{Completeness}        = 0.634381013470173;
 
     # csv separator
     $Self->{Separator}         = '';
@@ -1204,8 +1204,8 @@ sub Data {
             'مسیر کامل دایرکتوری که در آن اقتدار صدور گواهینامه گواهی CA ها در سیستم فایل ذخیره می شود.',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => 'به عنوان مثال / انتخاب کردن / OTRS / ور / گواهی / SOAP / CA',
         'Controller mapping for Invoker' => ' برای  کنترل نگاشت Invoker',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            'کنترل که فراخواننده باید درخواست برای ارسال. متغیرهای مشخص شده توسط \':\' خواهد شد با مقدار داده جایگزین و سرانجام همراه با درخواست. (به عنوان مثال / درخواست /: TicketID صفحهی =: صفحهی و رمز عبور =: رمز عبور).',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'کنترلری که فراخواننده باید درخواست‌ها را به آن ارسال کند. متغیرهای مشخص‌شده با \':\' پس از نقشه‌برداری (در صورت پیکربندی) از داده‌های خروجی جایگزین می‌شوند. فیلدهای تودرتو از نقطه استفاده می‌کنند (مثلاً /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => 'درخواست فرماندهی معتبر برای Invoker',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             'فرمان HTTP خاص برای استفاده برای درخواست با این Invoker (اختیاری).',
@@ -4206,6 +4206,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '',
+        'No permission!' => '',
         'Never' => '',
         'Every Day' => '',
         'Every Week' => '',
@@ -4230,7 +4231,6 @@ sub Data {
         'after the appointment has been started' => '',
         'before the appointment ends' => '',
         'after the appointment has been ended' => '',
-        'No permission!' => '',
         'Cannot delete ticket appointment!' => '',
         'No permissions!' => '',
 
@@ -4637,6 +4637,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'پایگاه داده در حال حاضر حاوی اطاعات است  -باید خالی باشد !',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             'خطا: لطفا مطمئن شوید که پایگاه داده خود را بسته بر می پذیرد %s MB در اندازه (در حال حاضر تنها بسته می پذیرد تا %s MB). لطفا تنظیمات max_allowed_packet از پایگاه داده خود را به منظور جلوگیری از اشتباهات وفق دهند.',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'خطا: لطفاً مقدار innodb_redo_log_capacity را در پایگاه داده حداقل روی %s مگابایت تنظیم کنید (فعلی: %s مگابایت، توصیه‌شده: %s مگابایت). برای اطلاعات بیشتر %s را ببینید.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'خطا: لطفا مقدار را برای innodb_log_file_size در پایگاه داده خود را به حداقل مجموعه %s (: در حال حاضر MB %s MB، توصیه می شود: %s MB). برای کسب اطلاعات بیشتر، لطفا یک نگاهی به %s .',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5059,10 +5061,8 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => '',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
-            '',
+            'این آدرس ایمیل در حال حاضر برای کاربر مشترک دیگری استفاده می‌شود.',
 
         # Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
         'before/after' => 'قبل/بعد',
@@ -5228,6 +5228,9 @@ sub Data {
             '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'ظرفیت لاگ Redo در InnoDB',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'تنظیم innodb_redo_log_capacity باید حداقل 256 مگابایت باشد.',
         'InnoDB Log File Size' => 'سازی InnoDB ورود حجم فایل',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'innodb_log_file_size تنظیم باید حداقل 256 مگابایت باشد.',
 
@@ -5597,6 +5600,7 @@ sub Data {
             'این آدرس ایمیل در حال حاضر وجود دارد. لطفا وارد شوید و یارمز عبور خود را بازیابی کنید.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'این آدرس ایمیل مجاز به ثبت نام نیست . لطفا با کارکنان پشتیبانی تماس بگیرید.',
+        'Could not create account. Please try again later.' => 'ایجاد حساب ممکن نشد. لطفاً بعداً دوباره تلاش کنید.',
         'Added via Customer Panel (%s)' => 'اضافه شده از طریق پنل مشتری ( %s )',
         'Customer user can\'t be added!' => 'کاربران مشتری نمی توانند اضافه شود!',
         'Can\'t send account info!' => 'نمی توانید اطلاعات حساب را ارسال کنید!',
@@ -5982,6 +5986,8 @@ sub Data {
             '',
         'Maximum Number of a calendar shown in a dropdown.' => 'حداکثر تعداد یک تقویم نشان داده شده در منوی کرکره ای.',
         'Define the start day of the week for the date picker.' => 'تعریف روز شروع هفته برای جمع کننده اطلاعات.',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'تعریف می‌کند که آیا تاریخ پیش‌فرض انتظار مبتنی بر Ticket::Frontend::PendingDiffTime باید روزهایی را که تعطیل هستند یا در این تقویم ساعت کاری ندارند، رد کند.',
         'Adds the permanent vacation days.' => '',
         'Adds the one time vacation days.' => '',
         'Defines the hours and week days to count the working time.' => 'تعریف می کند که ساعت و روز هفته برای شمارش زمان کار است.',
@@ -7865,6 +7871,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'پیشوندهای نشانی HTTPS که یک نگاشت XSLT می‌تواند با xsl:import، xsl:include یا document() بارگذاری کند. هر ورودی باید با https:// شروع شود و دقیقاً، از جمله بزرگی و کوچکی حروف، با ابتدای نشانی درخواستی مقایسه می‌شود. پیشوند میزبان باید با یک اسلش پایان یابد، برای مثال https://znuny.de/. یک پیشوند می‌تواند یک منبع را نیز مشخص کند، برای مثال https://blabla.com/xslt/onlythisfile.txt. فهرست خالی هر نشانی شبکه را رد می‌کند. ورودی‌هایی که با https:// شروع نمی‌شوند نادیده گرفته می‌شوند.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8095,6 +8103,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'فیلدهای کاربر مشتری را که ثبت‌نام خودکار از درخواست می‌پذیرد مشخص می‌کند. UserLogin، UserCustomerID، UserCustomerIDs، UserPassword و ValidID هرگز از درخواست گرفته نمی‌شوند.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'بیشترین تعداد تلاش ثبت‌نام خودکار برای هر نشانی IP در پنجره محدودیت. برای خاموش کردن محدودیت مقدار را 0 بگذارید.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'پنجره زمانی به ثانیه برای محدودیت ثبت‌نام خودکار. تلاش‌ها در این پنجره در حداکثر محاسبه می‌شوند.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'موقتا غیر معتبر',
@@ -8543,6 +8557,7 @@ sub Data {
             '',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'بدون ساعت کاری',
         'Open date selection' => 'باز کردن انتخاب تاریخ',
         'Invalid date (need a future date)!' => 'تاریخ نامعتبر (نیاز به تاریخی در آینده)!',
         'Invalid date (need a past date)!' => 'تاریخ نامعتبر (نیاز به یک تاریخ گذشته)!',
@@ -9569,6 +9584,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

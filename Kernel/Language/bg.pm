@@ -26,7 +26,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%D.%M.%Y';
     $Self->{DateInputFormat}     = '%D.%M.%Y - %T';
     $Self->{DateInputFormatLong} = '%D.%M.%Y - %T';
-    $Self->{Completeness}        = 0.199807259877931;
+    $Self->{Completeness}        = 0.201250801796023;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -1199,8 +1199,8 @@ sub Data {
             'Пълният път на директорията на сертифициращия орган, където сертификатите на СО се съхраняват във файловата система.',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => 'Например /opt/otrs/var/certificates/SOAP/CA',
         'Controller mapping for Invoker' => 'Картографиране на контролера за заявка',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            'Контролерът, към който заявката трябва да се изпрати. Променливите, маркирани с ":", ще бъдат заменени от стойността на данните и ще бъдат предадени заедно с искането. (Напр. / Ticket /: TicketID? UserLogin =: UserLogin & Password =: Password).',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'Контролерът, към който заявката трябва да се изпрати. Променливите, маркирани с \':\', се заменят от изходящите данни след картографирането (ако е конфигурирано). Вложените полета използват точка (напр. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => 'Валидна команда за заявка',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             'Конкретна HTTP команда, която да се използва за заявките (оптимално).',
@@ -4201,6 +4201,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '',
+        'No permission!' => '',
         'Never' => '',
         'Every Day' => '',
         'Every Week' => '',
@@ -4225,7 +4226,6 @@ sub Data {
         'after the appointment has been started' => '',
         'before the appointment ends' => '',
         'after the appointment has been ended' => '',
-        'No permission!' => '',
         'Cannot delete ticket appointment!' => '',
         'No permissions!' => '',
 
@@ -4632,6 +4632,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'Базата данни вече съдържа данни - тя трябва да е празна.',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             '',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Грешка: Моля, задайте стойността на innodb_redo_log_capacity в базата данни на поне %s MB (текуща: %s MB, препоръчителна: %s MB). За повече информация вижте %s.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5054,10 +5056,8 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => '',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
-            '',
+            'Този Е-мейл адрес вече се използва за друг клиент-потребител.',
 
         # Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
         'before/after' => 'преди/след',
@@ -5223,6 +5223,9 @@ sub Data {
             '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'Капацитет на redo журнала на InnoDB',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'Настройката innodb_redo_log_capacity трябва да бъде поне 256 MB.',
         'InnoDB Log File Size' => '',
         'The setting innodb_log_file_size must be at least 256 MB.' => '',
 
@@ -5592,6 +5595,7 @@ sub Data {
             'Този Е-мейл адрес вече съществува. Моля, влезте или задайте нова парола.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Този Е-мейл адрес не може да се регистрира. Моля, свържете се с екипа за поддръжка.',
+        'Could not create account. Please try again later.' => 'Акаунтът не можа да бъде създаден. Опитайте отново по-късно.',
         'Added via Customer Panel (%s)' => '',
         'Customer user can\'t be added!' => '',
         'Can\'t send account info!' => '',
@@ -5977,6 +5981,8 @@ sub Data {
             '',
         'Maximum Number of a calendar shown in a dropdown.' => '',
         'Define the start day of the week for the date picker.' => '',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Определя дали датата по подразбиране за изчакване, базирана на Ticket::Frontend::PendingDiffTime, трябва да пропуска дни, които са празници или нямат работно време в този календар.',
         'Adds the permanent vacation days.' => '',
         'Adds the one time vacation days.' => '',
         'Defines the hours and week days to count the working time.' => '',
@@ -7860,6 +7866,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'HTTPS URL префикси, които XSLT съпоставянето може да зарежда чрез xsl:import, xsl:include или document(). Всеки запис трябва да започва с https:// и се сравнява точно, включително регистъра на буквите, с началото на заявения URL. Префиксът на хоста трябва да завършва с наклонена черта, например https://znuny.de/. Префиксът може да посочва и един ресурс, например https://blabla.com/xslt/onlythisfile.txt. Празният списък забранява всеки мрежов URL. Записи, които не започват с https://, се игнорират.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8090,6 +8098,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Определя полетата на клиентския потребител, които саморегистрацията приема от заявката. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword и ValidID никога не се взимат от заявката.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Максимален брой опити за саморегистрация за IP адрес в рамките на прозореца за ограничение. Задайте 0, за да изключите ограничението.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Времеви прозорец в секунди за ограничаване на саморегистрацията. Опитите в този прозорец се броят към максимума.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'временно невалиден',
@@ -8538,6 +8552,7 @@ sub Data {
             '',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Няма работно време',
         'Open date selection' => '',
         'Invalid date (need a future date)!' => '',
         'Invalid date (need a past date)!' => '',
@@ -9553,6 +9568,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

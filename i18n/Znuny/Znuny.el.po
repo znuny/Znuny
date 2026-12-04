@@ -3274,8 +3274,8 @@ msgid "Controller mapping for Invoker"
 msgstr ""
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr ""
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "Ο ελεγκτής στον οποίο ο invoker πρέπει να στέλνει αιτήματα. Οι μεταβλητές που επισημαίνονται με ':' αντικαθίστανται από τα εξερχόμενα δεδομένα μετά την αντιστοίχιση (εάν έχει ρυθμιστεί). Τα ένθετα πεδία χρησιμοποιούν τελεία (π.χ. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13669,9 +13669,9 @@ msgstr ""
 msgid "Customer user \"%s\" already exists."
 msgstr ""
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
-msgstr ""
+msgstr "Αυτή η διεύθυνση email χρησιμοποιείται ήδη για άλλον πελάτη χρήστη."
 
 #. Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
 msgid "before/after"
@@ -25808,4 +25808,52 @@ msgstr ""
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "Η επαναποστολή δεν είναι δυνατή για αυτό το άρθρο!"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "Καθορίζει αν η προεπιλεγμένη ημερομηνία εκκρεμότητας βάσει του Ticket::Frontend::PendingDiffTime πρέπει να παραλείπει ημέρες που είναι αργίες ή δεν έχουν ώρες εργασίας σε αυτό το ημερολόγιο."
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "Χωρίς ώρες εργασίας"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr ""
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr ""
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "Σφάλμα: Ορίστε την τιμή innodb_redo_log_capacity στη βάση δεδομένων σε τουλάχιστον %s MB (τρέχουσα: %s MB, συνιστώμενη: %s MB). Για περισσότερες πληροφορίες, δείτε το %s."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "Χωρητικότητα αρχείου καταγραφής redo του InnoDB"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "Η ρύθμιση innodb_redo_log_capacity πρέπει να είναι τουλάχιστον 256 MB."
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "Δεν ήταν δυνατή η δημιουργία του λογαριασμού. Δοκιμάστε ξανά αργότερα."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "Ορίζει τα πεδία χρήστη πελάτη που η αυτοεγγραφή αποδέχεται από το αίτημα. Τα UserLogin, UserCustomerID, UserCustomerIDs, UserPassword και ValidID δεν λαμβάνονται ποτέ από το αίτημα."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "Μέγιστος αριθμός προσπαθειών αυτοεγγραφής ανά διεύθυνση IP εντός του παραθύρου περιορισμού. Ορίστε 0 για απενεργοποίηση του περιορισμού."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "Χρονικό παράθυρο σε δευτερόλεπτα για τον περιορισμό της αυτοεγγραφής. Οι προσπάθειες εντός αυτού του παραθύρου προσμετρώνται στο μέγιστο."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "Προθέματα διευθύνσεων URL HTTPS που μια αντιστοίχιση XSLT μπορεί να φορτώσει με xsl:import, xsl:include ή document(). Κάθε καταχώριση πρέπει να αρχίζει με https:// και συγκρίνεται ακριβώς, συμπεριλαμβανομένων των πεζών και κεφαλαίων, με την αρχή της ζητούμενης διεύθυνσης URL. Ένα πρόθεμα κεντρικού υπολογιστή πρέπει να τελειώνει με κάθετο, για παράδειγμα https://znuny.de/. Ένα πρόθεμα μπορεί επίσης να ονομάζει έναν πόρο, για παράδειγμα https://blabla.com/xslt/onlythisfile.txt. Μια κενή λίστα απορρίπτει κάθε διεύθυνση URL δικτύου. Οι καταχωρίσεις που δεν αρχίζουν με https:// αγνοούνται."
 

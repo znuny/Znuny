@@ -28,7 +28,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%Y/%M/%D';
     $Self->{DateInputFormat}     = '%Y/%M/%D';
     $Self->{DateInputFormatLong} = '%Y/%M/%D - %T';
-    $Self->{Completeness}        = 0.700128493414713;
+    $Self->{Completeness}        = 0.700930083386786;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -1203,8 +1203,8 @@ sub Data {
             '',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => '例… /opt/otrs/var/certificates/SOAP/CA',
         'Controller mapping for Invoker' => 'API実行元に対するコントローラ・マッピング',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            '',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'API実行元がリクエストを送信するコントローラ。\':\' で示された変数は、マッピング後（設定されている場合）の送信データから置き換えられます。ネストしたフィールドはドットを使用します（例: /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password）。',
         'Valid request command for Invoker' => '呼び出し元に対する有効な要求コマンド',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             'この呼び出し元のリクエストに使用する、特定のHTTPコマンド(オプション)',
@@ -4207,6 +4207,7 @@ OTRSが443ポートを用いてcloud.otrs.comに接続できることを確認�
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '予約が見つかりません！',
+        'No permission!' => '権限がない!',
         'Never' => 'なし',
         'Every Day' => '毎日',
         'Every Week' => '毎週',
@@ -4231,7 +4232,6 @@ OTRSが443ポートを用いてcloud.otrs.comに接続できることを確認�
         'after the appointment has been started' => '予定の開始後',
         'before the appointment ends' => '予定の終了前',
         'after the appointment has been ended' => '予定の終了後',
-        'No permission!' => '権限がない!',
         'Cannot delete ticket appointment!' => 'チケット予約を削除できません！',
         'No permissions!' => '権限がない!',
 
@@ -4638,6 +4638,8 @@ OTRSが443ポートを用いてcloud.otrs.comに接続できることを確認�
         'Database already contains data - it should be empty!' => '既にデータベースにデータが含まれている場合、空にしなければなりません。',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             '',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'innodb_redo_log_capacityの設定を少なくとも%s MB以上にしてください(現在: %s MB, 推奨: %s MB)。詳細は%sを参照して下さい。',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'innodb_log_file_sizeの設定を少なくとも%s MB以上にしてください(現在: %s MB, 推奨: %s MB)。詳細は%sを参照して下さい。',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5060,10 +5062,8 @@ OTRSが443ポートを用いてcloud.otrs.comに接続できることを確認�
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => '',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
-            '',
+            'このメールアドレスは、すでに別の顧客ユーザーに利用されています。',
 
         # Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
         'before/after' => '前／後',
@@ -5229,6 +5229,9 @@ OTRSが443ポートを用いてcloud.otrs.comに接続できることを確認�
             '',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'InnoDB Redoログの容量',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'innodb_redo_log_capacity 設定は最低でも256MBにする必要があります。',
         'InnoDB Log File Size' => 'InnoDBログのファイルサイズ',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'innodb_log_file_size 設定は最低でも256MBにする必要があります。',
 
@@ -5598,6 +5601,7 @@ OTRSが443ポートを用いてcloud.otrs.comに接続できることを確認�
             'このe-mailアドレスはすでに存在します。ログインまたはパスワードのリセットを行ってください。',
         'This email address is not allowed to register. Please contact support staff.' =>
             'このemailアドレスの登録は認められていません。サポートにお問い合わせください。',
+        'Could not create account. Please try again later.' => 'アカウントを作成できませんでした。後でもう一度お試しください。',
         'Added via Customer Panel (%s)' => '',
         'Customer user can\'t be added!' => '顧客ユーザーが追加できませんでした。',
         'Can\'t send account info!' => '',
@@ -5983,6 +5987,8 @@ OTRSが443ポートを用いてcloud.otrs.comに接続できることを確認�
             '',
         'Maximum Number of a calendar shown in a dropdown.' => '',
         'Define the start day of the week for the date picker.' => '日付ピッカーにおける週の開始曜日を設定します。',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Ticket::Frontend::PendingDiffTime に基づく既定の保留日が、祝日、またはこのカレンダーで勤務時間のない日をスキップするかどうかを定義します。',
         'Adds the permanent vacation days.' => '',
         'Adds the one time vacation days.' => '',
         'Defines the hours and week days to count the working time.' => '業務時間とカウントする時間と週の平日数を定義します。',
@@ -7875,6 +7881,8 @@ Contentはダイナミック・フィールドの形式によって設定内容�
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'XSLTマッピングが xsl:import、xsl:include または document() で読み込める HTTPS URL のプレフィックス。各項目は https:// で始まる必要があり、大文字と小文字を含めて要求された URL の先頭と完全に比較されます。ホストのプレフィックスはスラッシュで終わる必要があります。例: https://znuny.de/。プレフィックスは単一のリソースを指定することもできます。例: https://blabla.com/xslt/onlythisfile.txt。空の一覧はすべてのネットワーク URL を拒否します。https:// で始まらない項目は無視されます。',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8105,6 +8113,12 @@ Contentはダイナミック・フィールドの形式によって設定内容�
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            '自己登録がリクエストから受け付ける顧客ユーザー項目を定義します。UserLogin、UserCustomerID、UserCustomerIDs、UserPassword、ValidID はリクエストから読み取られません。',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'レート制限の時間枠内で、1 つの IP アドレスに許可する自己登録の最大試行回数。0 にするとレート制限を無効にします。',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            '自己登録のレート制限に使う時間枠（秒）。この時間枠内の試行は上限にカウントされます。',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => '無効-暫定',
@@ -8553,6 +8567,7 @@ Contentはダイナミック・フィールドの形式によって設定内容�
             '',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => '勤務時間なし',
         'Open date selection' => '対応開始日を選択',
         'Invalid date (need a future date)!' => '無効な日付です。 (未来の日付が必要)',
         'Invalid date (need a past date)!' => '',
@@ -9578,6 +9593,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

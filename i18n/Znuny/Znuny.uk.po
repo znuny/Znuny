@@ -3277,8 +3277,8 @@ msgid "Controller mapping for Invoker"
 msgstr "Відображення контролера для активатора."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr "Контролер, якому активатор має посилати запити. Змінні, позначені як ':' будуть замінені на значення даних та передаватись разом із запитом. (наприклад /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "Контролер, якому активатор має посилати запити. Змінні, позначені ':', замінюються з вихідних даних після відображення (якщо його налаштовано). Вкладені поля використовують крапку (наприклад /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13668,7 +13668,7 @@ msgstr ""
 msgid "Customer user \"%s\" already exists."
 msgstr "Клієнт \"%s\" вже існує."
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
 msgstr "Ця адреса поштової скриньки вже використана іншим клієнтом."
 
@@ -25808,4 +25808,52 @@ msgstr ""
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "Повторне надсилання цієї нотатки неможливе!"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "Визначає, чи повинна дата очікування за замовчуванням на основі Ticket::Frontend::PendingDiffTime пропускати дні, які є святами або не мають робочих годин у цьому календарі."
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "Немає робочих годин"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr ""
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr ""
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "Помилка: Будь ласка, встановіть значення для innodb_redo_log_capacity вашої бази даних, принаймні %s МБ (зараз: %s МБ, рекомендовано: %s МБ). Для отримання додаткової інформації, будь ласка, перегляньте %s."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "Ємність redo-журналу InnoDB"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "Налаштування innodb_redo_log_capacity має бути, принаймні, 256 МБ."
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "Не вдалося створити обліковий запис. Спробуйте пізніше."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "Визначає поля користувача клієнта, які самореєстрація приймає із запиту. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword і ValidID ніколи не беруться із запиту."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "Максимальна кількість спроб самореєстрації з однієї IP-адреси в межах вікна обмеження. Встановіть 0, щоб вимкнути обмеження."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "Часове вікно в секундах для обмеження самореєстрації. Спроби в цьому вікні зараховуються до максимуму."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "Префікси URL-адрес HTTPS, які зіставлення XSLT може завантажувати за допомогою xsl:import, xsl:include або document(). Кожен запис має починатися з https:// і порівнюється точно, включно з регістром, із початком запитаної URL-адреси. Префікс вузла має закінчуватися скісною рискою, наприклад https://znuny.de/. Префікс також може називати один ресурс, наприклад https://blabla.com/xslt/onlythisfile.txt. Порожній список забороняє будь-яку мережеву URL-адресу. Записи, які не починаються з https://, ігноруються."
 

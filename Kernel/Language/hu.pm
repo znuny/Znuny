@@ -1204,8 +1204,8 @@ sub Data {
             'A hitelesítés-szolgáltató könyvtárának teljes elérési útja, ahol a CA tanúsítványok tárolva vannak a fájlrendszeren.',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => 'például /opt/otrs/var/certificates/SOAP/CA',
         'Controller mapping for Invoker' => 'Vezérlő leképezés a meghívóhoz',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            'Az a vezérlő, amelyhez a meghívónak kéréseket kell küldenie. A kettősponttal „:” megjelölt változók az adatok értékével lesznek helyettesítve és a kéréssel együtt kerülnek átadásra. (például /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            'Az a vezérlő, amelyhez a meghívónak kéréseket kell küldenie. A \':\' jellel megjelölt változók a kimenő adatokból kerülnek helyettesítésre a leképezés után (ha be van állítva). A beágyazott mezők pontot használnak (például /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => 'Érvényes kérés parancs a meghívóhoz',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             'A kérésekhez használandó megadott HTTP parancs ezzel a meghívóval (opcionális).',
@@ -4206,6 +4206,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => 'Az időpont nem található!',
+        'No permission!' => 'Nincs jogosultság!',
         'Never' => 'Soha',
         'Every Day' => 'Minden nap',
         'Every Week' => 'Minden héten',
@@ -4230,7 +4231,6 @@ sub Data {
         'after the appointment has been started' => 'miután az időpont elkezdődött',
         'before the appointment ends' => 'az időpont vége előtt',
         'after the appointment has been ended' => 'miután az időpont véget ért',
-        'No permission!' => 'Nincs jogosultság!',
         'Cannot delete ticket appointment!' => 'Nem lehet törölni a jegyidőpontot!',
         'No permissions!' => 'Nincsenek jogosultságok!',
 
@@ -4637,6 +4637,8 @@ sub Data {
         'Database already contains data - it should be empty!' => 'Az adatbázis már tartalmaz adatokat – üresnek kell lennie!',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             'Hiba: győződjön meg arról, hogy az adatbázisa elfogad-e %s MB méretűnél nagyobb csomagot (jelenleg csak legfeljebb %s MB méretű csomagot fogad el). A hibák elkerülése érdekében alkalmazkodjon az adatbázisa max_allowed_packet beállításához.',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            'Hiba: állítsa be az adatbázison az innodb_redo_log_capacity értékét legalább %s MB méretűre (jelenleg: %s MB, ajánlott: %s MB). További információkért nézze meg a következőt: %s.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             'Hiba: állítsa be az adatbázison az innodb_log_file_size értékét legalább %s MB méretűre (jelenleg: %s MB, ajánlott: %s MB). További információkért nézze meg a következőt: %s.',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5059,8 +5061,6 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => 'A(z) „%s” ügyfél-felhasználó már létezik.',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
             'Ez az e-mail-cím már használatban van egy másik ügyfél-felhasználónál.',
 
@@ -5228,6 +5228,9 @@ sub Data {
             'Olyan táblák találhatók, amelyek nem „utf8” karakterkészletűek.',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'InnoDB redo napló kapacitása',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'Az innodb_redo_log_capacity beállításnak legalább 256 MB értékűnek kell lennie.',
         'InnoDB Log File Size' => 'InnoDB naplófájl méret',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'Az innodb_log_file_size beállításnak legalább 256 MB értékűnek kell lennie.',
 
@@ -5597,6 +5600,7 @@ sub Data {
             'Ez az e-mail-cím már létezik. Jelentkezzen be, vagy állítsa vissza a jelszavát.',
         'This email address is not allowed to register. Please contact support staff.' =>
             'Ez az e-mail-cím nem megengedett a regisztráláshoz. Vegye fel a kapcsolatot a támogató csapattal.',
+        'Could not create account. Please try again later.' => 'A fiók létrehozása nem sikerült. Próbálja meg később újra.',
         'Added via Customer Panel (%s)' => 'Hozzáadva az ügyfélpanelen keresztül (%s)',
         'Customer user can\'t be added!' => 'Az ügyfél-felhasználót nem lehet hozzáadni!',
         'Can\'t send account info!' => 'Nem lehet elküldeni a fiókinformációkat!',
@@ -5982,6 +5986,8 @@ sub Data {
             'Ha engedélyezve van, akkor azok a felhasználók, akik még nem választottak időzónát, értesítve lesznek, hogy válasszanak. Megjegyzés: az értesítés nem lesz megjelenítve, ha (1) a felhasználó még nem választott időzónát és (2) az OTRS időzónája, valamint a felhasználó alapértelmezett időzónája megegyezik és (3) nincsenek UTC-re állítva.',
         'Maximum Number of a calendar shown in a dropdown.' => 'Egy legördülőben megjelenített naptár legnagyobb száma.',
         'Define the start day of the week for the date picker.' => 'A hét kezdőnapjának meghatározása a dátumválasztónál.',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Meghatározza, hogy a Ticket::Frontend::PendingDiffTime alapján számított alapértelmezett várakozási dátumnak ki kell-e hagynia azokat a napokat, amelyek munkaszüneti napok, vagy amelyeken ebben a naptárban nincs munkaidő.',
         'Adds the permanent vacation days.' => 'Hozzáadja az állandó munkaszüneti napokat.',
         'Adds the one time vacation days.' => 'Hozzáadja az egyszeri munkaszüneti napokat.',
         'Defines the hours and week days to count the working time.' => 'Meghatározza az órákat és a hétköznapokat a munkaidő számításához.',
@@ -7865,6 +7871,8 @@ sub Data {
             'Azok a képernyők, amelyeknél lehetőség van alapértelmezett oszlopok engedélyezésére vagy letiltására.',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             'Engedélyezi a korábbi értékek kiválasztását az alapválasztás (legördülő és többválasztós) alapú dinamikus mező típusokban. Tiltsa le ezt, ha túl sok különböző tárolt érték miatt teljesítményproblémák lépnek fel.',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'HTTPS URL-előtagok, amelyeket egy XSLT-leképezés betölthet az xsl:import, xsl:include vagy document() használatával. Minden bejegyzésnek https:// előtaggal kell kezdődnie, és a kis- és nagybetűket is figyelembe véve pontosan összehasonlításra kerül a kért URL elejével. A gazdagép előtagjának perjellel kell végződnie, például https://znuny.de/. Egy előtag egyetlen erőforrást is megnevezhet, például https://blabla.com/xslt/onlythisfile.txt. Az üres lista minden hálózati URL-t megtagad. A https:// előtaggal nem kezdődő bejegyzéseket a rendszer figyelmen kívül hagyja.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             'A Ticket::Generic meghívó nevének (kulcs) leképezése a mezők (tartalom) listájára, amelyek értékei Base64 kódolásúak lesznek. A mezőket a következő formában kell megadni: Mező1->Mező2;Mező3->Mező4->Mező5;Mező6. Így egy beágyazott adatstruktúra a mezők „->” jelöléssel történő összekapcsolásával adható meg. A különböző mezők tartalmát a mezők „;” karakterrel való elválasztásával lehet megadni.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8095,6 +8103,12 @@ sub Data {
             'Azon felhasználói beállítások (kulcsok) listája, amelyeknél engedélyezett, hogy az ügyintéző beállításai előtétprogram-modul UpdateAJAX alművelete frissítse azokat. Ezek reguláris kifejezések.',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             'Ha a felhasználónkénti megfigyelt jegyek korlátja elérésre kerül, a legrégebbi bejegyzések el lesznek távolítva a megfigyelési listából. Tiltsa le ezt a beállítást vagy állítsa 0 értékre a korlát letiltásához (alapértelmezett).',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            'Meghatározza azokat az ügyfél-felhasználó mezőket, amelyeket az önregisztráció a kérésből elfogad. A UserLogin, UserCustomerID, UserCustomerIDs, UserPassword és ValidID soha nem a kérésből származik.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            'Az önregisztrációs próbálkozások maximális száma IP-címenként a korlát időablakában. A 0 érték kikapcsolja a korlátozást.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            'Az önregisztráció korlátozásának időablaka másodpercben. Az ablakon belüli próbálkozások beleszámítanak a maximumba.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => 'átmenetileg érvénytelen',
@@ -8543,6 +8557,7 @@ sub Data {
             'Valóban vissza szeretné állítani ezt a beállítást a korábbi értékére?',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => 'Nincs munkaidő',
         'Open date selection' => 'Dátumkijelölés megnyitása',
         'Invalid date (need a future date)!' => 'Érvénytelen dátum (jövőbeli dátum szükséges)!',
         'Invalid date (need a past date)!' => 'Érvénytelen dátum (múltbeli dátum szükséges)!',
@@ -9569,6 +9584,7 @@ Az Ön ügyfélszolgálati csapata
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',

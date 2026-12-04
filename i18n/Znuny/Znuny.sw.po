@@ -3272,8 +3272,8 @@ msgid "Controller mapping for Invoker"
 msgstr "Kiendeshaji kiunganishaji kwa ajili ya kichochezi"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
-msgid "The controller that the invoker should send requests to. Variables marked by a ':' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password)."
-msgstr "Kiendashaji ambacho kichochezi kinatakiwa kitume maombi kwenda. Vishika nafasi vimewekwa alama na ':' kitabadilishwa na thamani ya data na itapitishwa na ombi. (mfano/Tiketi/:Kitambulisho cha tiketi=: Kuingia kwa mtumiaji & neno la siri=:neno la siri). "
+msgid "The controller that the invoker should send requests to. Variables marked by a ':' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
+msgstr "Kiendeshaji ambacho kichochezi kinatakiwa kitume maombi. Vishika nafasi vilivyowekwa alama ya ':' vinabadilishwa kutoka data zinazotoka baada ya kuunganisha (ikiwa kimesanidiwa). Sehemu zilizowekwa ndani hutumia nukta (mfano /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password)."
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPREST.tt
 msgid "Valid request command for Invoker"
@@ -13663,9 +13663,9 @@ msgstr ""
 msgid "Customer user \"%s\" already exists."
 msgstr ""
 
-#. Perl Module: Kernel/System/CustomerUser/DB.pm
+#. Perl Module: Kernel/System/CustomerUser.pm
 msgid "This email address is already in use for another customer user."
-msgstr ""
+msgstr "Anuani hii ya barua pepe tayari inatumika kwa mtumiaji mwingine wa mteja."
 
 #. Perl Module: Kernel/System/DynamicField/Driver/BaseDateTime.pm
 msgid "before/after"
@@ -25806,4 +25806,52 @@ msgstr ""
 #. Perl Module: Kernel/Modules/AgentTicketEmailResend.pm
 msgid "Resend is not possible for this article!"
 msgstr "Kutuma tena hakuna uwezekano kwa makala hii!"
+
+#. XML Definition: Kernel/Config/Files/XML/Framework.xml
+msgid "Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar."
+msgstr "Inafafanua kama tarehe chaguo-msingi ya kusubiri kulingana na Ticket::Frontend::PendingDiffTime inapaswa kuruka siku ambazo ni sikukuu au ambazo hazina saa za kazi katika kalenda hii."
+
+#. JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+msgid "No working hours"
+msgstr "Hakuna saa za kazi"
+
+#. SysConfig
+msgid "Copies matching email follow-up articles to directly linked parent tickets."
+msgstr ""
+
+#. SysConfig
+msgid "Defines ordered rules for copying email follow-up articles to parent tickets. Processing stops after the first matching rule."
+msgstr ""
+
+#. Perl Module: Kernel/Modules/Installer.pm
+msgid "Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s."
+msgstr "Kosa: tafadhali weka thamani ya innodb_redo_log_capacity kwenye hifadhidata kuwa angalau %s MB (sasa: %s MB, inayopendekezwa: %s MB). Kwa maelezo zaidi, angalia %s."
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "InnoDB Redo Log Capacity"
+msgstr "Uwezo wa kumbukumbu ya redo ya InnoDB"
+
+#. Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+msgid "The setting innodb_redo_log_capacity must be at least 256 MB."
+msgstr "Mpangilio wa innodb_redo_log_capacity lazima uwe angalau 256 MB."
+
+#. Perl Module: Kernel/System/Web/InterfaceCustomer.pm
+msgid "Could not create account. Please try again later."
+msgstr "Akaunti haikuweza kuundwa. Tafadhali jaribu tena baadaye."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request."
+msgstr "Inafafanua sehemu za mtumiaji mteja ambazo usajili wa kibinafsi unakubali kutoka kwenye ombi. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword na ValidID hazichukuliwi kamwe kutoka kwenye ombi."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting."
+msgstr "Idadi ya juu ya majaribio ya usajili wa kibinafsi kwa anwani ya IP ndani ya dirisha la kikomo. Weka 0 ili kuzima kikomo."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum."
+msgstr "Dirisha la muda kwa sekunde kwa kikomo cha usajili wa kibinafsi. Majaribio ndani ya dirisha hili yanahesabiwa kwenye kiwango cha juu."
+
+#. XML Definition: Kernel/Config/Files/XML/Znuny.xml
+msgid "HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored."
+msgstr "Viambishi awali vya URL za HTTPS ambavyo ramani ya XSLT inaweza kupakia kwa xsl:import, xsl:include au document(). Kila ingizo lazima lianze na https:// na linalinganishwa kikamilifu, ikiwa ni pamoja na herufi kubwa na ndogo, na mwanzo wa URL iliyoombwa. Kiambishi awali cha seva kinapaswa kuishia na kistari cha mlalo, kwa mfano https://znuny.de/. Kiambishi awali kinaweza pia kutaja rasilimali moja, kwa mfano https://blabla.com/xslt/onlythisfile.txt. Orodha tupu inakataa kila URL ya mtandao. Maingizo yasiyoanza na https:// yanapuuzwa."
 

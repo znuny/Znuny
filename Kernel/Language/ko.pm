@@ -25,7 +25,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%Y-%M-%D';
     $Self->{DateInputFormat}     = '%Y-%M-%D';
     $Self->{DateInputFormatLong} = '%Y-%M-%D %T';
-    $Self->{Completeness}        = 0.887568262126566;
+    $Self->{Completeness}        = 0.887748556767158;
 
     # csv separator
     $Self->{Separator}         = ',';
@@ -1198,8 +1198,8 @@ sub Data {
             'CA 인증서가 파일 시스템에 저장되는 인증 기관 디렉토리의 전체 경로입니다.',
         'e.g. /opt/otrs/var/certificates/SOAP/CA' => '예 : / opt / otrs / var / certificates / SOAP / CA',
         'Controller mapping for Invoker' => '호출자에 대한 컨트롤러 매핑',
-        'The controller that the invoker should send requests to. Variables marked by a \':\' will get replaced by the data value and passed along with the request. (e.g. /Ticket/:TicketID?UserLogin=:UserLogin&Password=:Password).' =>
-            '호출자가 요청을 보내야하는 컨트롤러. \':\'로 표시된 변수는 데이터 값으로 대체되고 요청과 함께 전달됩니다. (예 : / Ticket / : TicketID? UserLogin = : UserLogin & Password = : Password).',
+        'The controller that the invoker should send requests to. Variables marked by a \':\' are replaced from the outgoing data after mapping (if configured). Nested fields use a dot (e.g. /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).' =>
+            '호출자가 요청을 보내야 하는 컨트롤러. \':\'로 표시된 변수는 매핑 이후(설정된 경우) 나가는 데이터에서 바뀝니다. 중첩 필드는 점을 사용합니다(예: /Ticket/:Ticket.TicketID?UserLogin=:UserLogin&Password=:Password).',
         'Valid request command for Invoker' => '호출자에 대한 유효한 요청 명령',
         'A specific HTTP command to use for the requests with this Invoker (optional).' =>
             '이 Invoker (선택 사항)로 요청에 사용할 특정 HTTP 명령입니다.',
@@ -4200,6 +4200,7 @@ sub Data {
 
         # Perl Module: Kernel/Modules/AgentAppointmentEdit.pm
         'Appointment not found!' => '약속을 찾을 수 없습니다!',
+        'No permission!' => '비허가!',
         'Never' => '절대로',
         'Every Day' => '매일',
         'Every Week' => '매주',
@@ -4224,7 +4225,6 @@ sub Data {
         'after the appointment has been started' => '약속이 시작된 후',
         'before the appointment ends' => '약속이 끝나기 전에',
         'after the appointment has been ended' => '약속이 끝난 후',
-        'No permission!' => '비허가!',
         'Cannot delete ticket appointment!' => '티켓 예약을 삭제할 수 없습니다!',
         'No permissions!' => '비허가!',
 
@@ -4631,6 +4631,8 @@ sub Data {
         'Database already contains data - it should be empty!' => '데이터베이스에 이미 데이터가 있습니다. 비워두워야 합니다.',
         'Error: Please make sure your database accepts packages over %s MB in size (it currently only accepts packages up to %s MB). Please adapt the max_allowed_packet setting of your database in order to avoid errors.' =>
             '오류 : 데이터베이스가 크기가 %s를 넘는 패킷을 수락하는지 확인하십시오 (패키지는 현재 최대 %s MB 만 허용). 오류를 피하기 위해 데이터베이스의 max_allowed_packet 설정을 조정하십시오.',
+        'Error: Please set the value for innodb_redo_log_capacity on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
+            '오류 : 데이터베이스의 innodb_redo_log_capacity 값을 최소 %s MB (현재 : %s MB, 권장 : %s MB)로 설정하십시오. 자세한 내용은 %s를보십시오.',
         'Error: Please set the value for innodb_log_file_size on your database to at least %s MB (current: %s MB, recommended: %s MB). For more information, please have a look at %s.' =>
             '오류 : 데이터베이스의 innodb_log_file_size 값을 최소 %s MB (현재 : %s MB, 권장 : %s MB)로 설정하십시오. 자세한 내용은 %s를보십시오.',
         'Wrong database collation (%s is %s, but it needs to be utf8).' =>
@@ -5053,8 +5055,6 @@ sub Data {
 
         # Perl Module: Kernel/System/CustomerUser.pm
         'Customer user "%s" already exists.' => '고객 사용자 "%s"이 이미 있습니다.',
-
-        # Perl Module: Kernel/System/CustomerUser/DB.pm
         'This email address is already in use for another customer user.' =>
             '이 이메일 주소는 이미 다른 고객 사용자를 위해 사용 중입니다.',
 
@@ -5222,6 +5222,9 @@ sub Data {
             '\'utf8\'이없는 테이블이 charset으로 발견되었습니다.',
 
         # Perl Module: Kernel/System/SupportDataCollector/Plugin/Database/mysql/InnoDBLogFileSize.pm
+        'InnoDB Redo Log Capacity' => 'InnoDB Redo 로그 용량',
+        'The setting innodb_redo_log_capacity must be at least 256 MB.' =>
+            'innodb_redo_log_capacity 설정은 256MB 이상이어야합니다.',
         'InnoDB Log File Size' => 'InnoDB 로그 파일 사이즈',
         'The setting innodb_log_file_size must be at least 256 MB.' => 'innodb_log_file_size 설정은 256MB 이상이어야합니다.',
 
@@ -5591,6 +5594,7 @@ sub Data {
             '이 전자 메일 주소는 이미 있습니다. 로그인하거나 비밀번호를 재설정하십시오.',
         'This email address is not allowed to register. Please contact support staff.' =>
             '이 이메일 주소는 등록 할 수 없습니다. 지원 담당자에게 문의하십시오.',
+        'Could not create account. Please try again later.' => '계정을 만들 수 없습니다. 나중에 다시 시도하십시오.',
         'Added via Customer Panel (%s)' => '고객 패널을 통해 추가 (%s)',
         'Customer user can\'t be added!' => '고객 사용자를 추가 할 수 없습니다!',
         'Can\'t send account info!' => '계정 정보를 보낼 수 없습니다!',
@@ -5976,6 +5980,8 @@ sub Data {
             '사용하도록 설정하면 아직 시간대를 선택하지 않은 사용자에게 알림이 전송됩니다. 참고 : (1) 사용자가 아직 시간대를 선택하지 않았으며 (2) OTRSTimeZone과 UserDefaultTimeZone이 일치하고 (3) UTC로 설정되지 않은 경우 알림이 표시되지 않습니다.',
         'Maximum Number of a calendar shown in a dropdown.' => '드롭 다운에 표시된 최대 달력 수입니다.',
         'Define the start day of the week for the date picker.' => '날짜 선택 도구의 시작 요일을 정의하십시오.',
+        'Defines whether the pending default date based on Ticket::Frontend::PendingDiffTime should skip days that are holidays or have no working hours in this calendar.' =>
+            'Ticket::Frontend::PendingDiffTime을 기준으로 한 기본 보류 날짜가 공휴일이거나 이 달력에 근무 시간이 없는 날을 건너뛸지 정의합니다.',
         'Adds the permanent vacation days.' => '영구 휴가 일을 추가합니다.',
         'Adds the one time vacation days.' => '한 번 휴가를 추가합니다.',
         'Defines the hours and week days to count the working time.' => '근무 시간을 계산할 시간과 요일을 정의합니다.',
@@ -7859,6 +7865,8 @@ sub Data {
             '',
         'Enables historical values for selection in dynamic field types that are based on BaseSelect (Dropdown and Multiselect). Disable this if there are performance problems because of too many different stored values.' =>
             '',
+        'HTTPS URL prefixes that an XSLT mapping may load with xsl:import, xsl:include, or document(). Each entry must start with https:// and is compared exactly, including case, with the start of the requested URL. A host prefix should end with a slash, for example https://znuny.de/. A prefix can also name one resource, for example https://blabla.com/xslt/onlythisfile.txt. An empty list denies every network URL. Entries that do not start with https:// are ignored.' =>
+            'XSLT 매핑이 xsl:import, xsl:include 또는 document()로 불러올 수 있는 HTTPS URL 접두사입니다. 각 항목은 https://로 시작해야 하며, 대소문자를 포함하여 요청된 URL의 시작 부분과 정확히 비교됩니다. 호스트 접두사는 슬래시로 끝나야 합니다. 예: https://znuny.de/. 접두사는 하나의 리소스를 지정할 수도 있습니다. 예: https://blabla.com/xslt/onlythisfile.txt. 빈 목록은 모든 네트워크 URL을 거부합니다. https://로 시작하지 않는 항목은 무시됩니다.',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) whose values will be base-64 encoded. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Content of different fields can be given by separating those fields by \';\'.' =>
             '',
         'Mapping of Ticket::Generic invoker name (key) to list of fields (content) which will be removed from the request. Fields have to be given in the following form: Field1->Field2;Field3->Field4->Field5;Field6. So a nested data structure can be given by connecting the fields with \'->\'. Different fields can be omitted by separating them by \';\'.' =>
@@ -8089,6 +8097,12 @@ sub Data {
             '',
         'Once limit of watched tickets per user is reached, the oldest entries will be removed from the watch list. Disable this setting or set it to 0 to disable the limit (default).' =>
             '',
+        'Defines the customer user fields that self-registration accepts from the request. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, and ValidID are never taken from the request.' =>
+            '자가 등록이 요청에서 받아들이는 고객 사용자 필드를 정의합니다. UserLogin, UserCustomerID, UserCustomerIDs, UserPassword, ValidID는 요청에서 가져오지 않습니다.',
+        'Maximum number of self-registration attempts allowed per IP address within the rate limit window. Set to 0 to disable rate limiting.' =>
+            '속도 제한 시간 창 안에서 IP 주소당 허용되는 최대 자가 등록 시도 횟수. 0으로 설정하면 속도 제한을 끕니다.',
+        'Time window in seconds for self-registration rate limiting. Attempts within this window are counted against the maximum.' =>
+            '자가 등록 속도 제한의 시간 창(초). 이 창 안의 시도는 최대값에 포함됩니다.',
 
         # XML Definition: scripts/database/initial_insert.xml
         'invalid-temporarily' => '유효하지 않은 일시적',
@@ -8537,6 +8551,7 @@ sub Data {
             '이 설정을 이전 값으로 되돌리시겠습니까?',
 
         # JS File: var/httpd/htdocs/js/Core.UI.Datepicker.js
+        'No working hours' => '근무 시간 없음',
         'Open date selection' => '영업일 선택',
         'Invalid date (need a future date)!' => '날짜가 잘못 되었습니다 (미래 날짜 필요)!',
         'Invalid date (need a past date)!' => '날짜가 잘못 되었습니다 (지난 날짜 필요)!',
@@ -9563,6 +9578,7 @@ Thanks for your help!
         'No response from package upgrade all.',
         'No sort applied, ',
         'No space left for the following files: %s',
+        'No working hours',
         'Not available',
         'Notice',
         'Notification',
