@@ -396,6 +396,20 @@ sub _HandleFile {
     # Wait for child process to finish.
     waitpid( $PID, 0 );
 
+    # Remove config files written by the test (e.g. by ProvideTestDatabase()). Their cleanup runs in the child's
+    #   DESTROY, which does not happen if the child died. Otherwise these files affect all following tests.
+    my $MainObject      = $Kernel::OM->Get('Kernel::System::Main');
+    my $ConfigFilesPath = $Kernel::OM->Get('Kernel::Config')->Get('Home') . '/Kernel/Config/Files';
+
+    my @ConfigFiles = $MainObject->DirectoryRead(
+        Directory => $ConfigFilesPath,
+        Filter    => 'ZZZZUnitTest*.pm',
+    );
+
+    for my $ConfigFile (@ConfigFiles) {
+        $MainObject->FileDelete( Location => $ConfigFile );
+    }
+
     my $ResultData = eval { Storable::retrieve($ResultDataFile) };
 
     if ( !$ResultData ) {
