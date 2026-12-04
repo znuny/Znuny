@@ -1,4 +1,5 @@
 # 7.5.2 2026-??-??
+ - 2026-12-04 Added support to ignore .postgresql files in znuny.SetPermissions.pl. Thanks to Marius Timmer (@MariusTimmer) [PR#884](https://github.com/znuny/Znuny/pull/884).
  - 2026-12-03 Fixed: Installer crashed on trying to access a non-existing database.
  - 2026-12-01 Changed: Reworked installer test and test database handling.
 
