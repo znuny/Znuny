@@ -30,7 +30,7 @@ sub Data {
     $Self->{DateFormatShort}     = '%Y/%m/%d';
     $Self->{DateInputFormat}     = '%Y/%m/%d';
     $Self->{DateInputFormatLong} = '%Y/%m/%d - %T';
-    $Self->{Completeness}        = 0.662639547331396;
+    $Self->{Completeness}        = 0.66738033338431;
 
     # csv separator
     $Self->{Separator}         = ';';
@@ -62,7 +62,7 @@ sub Data {
         'ACLs' => 'ACL',
         'Filter' => 'フィルター',
         'Show Valid' => '',
-        'Show All' => '',
+        'Show All' => '全て表示',
         'Please note: This table represents the execution order of the ACLs. If you need to change the order in which ACLs are executed, please change the names of the affected ACLs.' =>
             'このテーブルはACLの実行順序に影響を与えます。もし実行順序を変更したい場合には、ACLの名前を変更して下さい。',
         'ACL name' => 'ACL名',
@@ -281,7 +281,7 @@ sub Data {
         '- Select an existing certificate/key -' => '- 既存の証明書/鍵を選択 -',
         'Paste key' => '',
         'Paste certificate' => '',
-        'Generate' => '',
+        'Generate' => '生成',
         'Use certificate from metadata' => 'メタデータの証明書を使用',
         'Extracts the signing certificate embedded in the Identity Provider metadata and stores it here, instead of uploading it separately.' =>
             'アイデンティティプロバイダーのメタデータに含まれる署名証明書を抽出してここに保存します。別途アップロードする必要はありません。',
@@ -1395,10 +1395,10 @@ sub Data {
         'Default command' => 'デフォルトコマンド',
         'The default HTTP command to use for the requests.' => '要求に使用される標準のHTTPコマンド',
         'Additional response headers' => '応答ヘッダーを追加',
-        'Additional request headers' => '',
+        'Additional request headers' => '追加のリクエストヘッダー',
         'Header' => 'ヘッダー',
         'Add response header' => '応答ヘッダーを追加する',
-        'Add request header' => '',
+        'Add request header' => 'リクエストヘッダーを追加',
 
         # TT Template: Kernel/Output/HTML/Templates/Standard/AdminGenericInterfaceTransportHTTPSOAP.tt
         'e.g. https://example.com:8000/Webservice/Example' => '例. https://example.com:8000/Webservice/Example',
@@ -1641,7 +1641,7 @@ sub Data {
         'This is the template that was used to create this OAuth2 token configuration.' =>
             '',
         'Notifications' => '通知',
-        'Expired token' => '',
+        'Expired token' => '期限切れのトークン',
         'Shows a notification for admins below the top menu if the OAuth2 token has expired.' =>
             '',
         'Expired refresh token' => '',
@@ -2425,7 +2425,7 @@ sub Data {
         'A template is a default text which helps your agents to write faster tickets, answers or forwards.' =>
             'テンプレートは担当者による高速なチケット作成、回答または転送を支援するデフォルトの本文です。',
         'Don\'t forget to add new templates to queues.' => '新しいテンプレートにキューを追加してください。',
-        'Template Management' => '',
+        'Template Management' => 'テンプレート管理',
         'Edit Template' => 'テンプレートを編集',
         'Attachments' => '添付ファイル',
         'Do you really want to delete this template?' => '本当にこのテンプレートを削除してよろしいですか？',
@@ -2703,7 +2703,7 @@ sub Data {
         'Assigned to customer user' => '顧客ユーザーに割り当てられた',
         'Accessible for customer user' => '顧客ユーザーにアクセス可能',
         'My locked tickets' => 'ロックチケット',
-        'My owned tickets' => '',
+        'My owned tickets' => '所有チケット',
         'My watched tickets' => '監視チケット',
         'My responsibilities' => '責任チケット',
         'Tickets in My Queues' => '担当キュー内チケット',
@@ -2766,7 +2766,7 @@ sub Data {
         'Height in pixels or percent.' => '',
         'This setting can currently not be saved.' => '',
         'This setting can currently not be saved' => 'この設定は現在保存できません。',
-        'Save setting' => '',
+        'Save setting' => '設定を保存',
         'Save this setting' => 'この設定を保存',
         'Did you know? You can help translating Znuny at %s.' => '',
 
@@ -2951,7 +2951,7 @@ sub Data {
         'Move' => '移転',
 
         # TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketNoteToLinkedTicket.tt
-        'Notes' => '',
+        'Notes' => 'メモ',
         'Note to linked Ticket' => '',
         'LinkList invalid.' => '',
         'Note to origin Ticket' => '',
@@ -2969,8 +2969,8 @@ sub Data {
 
         # TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketOverviewNavBar.tt
         'Remove active filters for this screen.' => 'この画面のアクティブなフィルターを削除します。',
-        'Clear all filters' => '',
-        'Remove mention' => '',
+        'Clear all filters' => '全てのフィルターをクリア',
+        'Remove mention' => '言及を削除',
         'Remove from list of watched tickets' => '監視チケットリストから削除',
         'Tickets per page' => 'ページ毎のチケット数',
 
@@ -3099,7 +3099,7 @@ sub Data {
         'Linked Objects' => 'オブジェクトをリンク',
 
         # TT Template: Kernel/Output/HTML/Templates/Standard/AgentTicketZoom/MentionsTable.tt
-        'Mentions' => '',
+        'Mentions' => '言及',
 
         # TT Template: Kernel/Output/HTML/Templates/Standard/ArticleContent/Invalid.tt
         'Preview of this article is not possible because %s channel is missing in the system.' =>
@@ -3174,8 +3174,8 @@ sub Data {
         'Your user name' => 'ユーザー名',
         'Your password' => 'パスワード',
         'Lost your password?' => 'パスワードを忘れた方',
-        '2 Factor Token' => '',
-        'Your 2 Factor Token' => '',
+        '2 Factor Token' => '二要素認証トークン',
+        'Your 2 Factor Token' => 'あなたの二要素認証トークン',
         'Log In' => 'ログイン',
         'Request New Password' => '新規パスワードを申請',
         'Your User Name' => 'ユーザー名',
@@ -4152,7 +4152,7 @@ sub Data {
         'Customer user of the ticket' => '',
         'All recipients of the first article' => '最初の記事の全ての受信者',
         'All recipients of the last article' => '最後の記事の全ての受信者',
-        'All agents who are mentioned in the ticket' => '',
+        'All agents who are mentioned in the ticket' => 'チケットで言及されている全ての担当者',
         'Invisible to customer' => '',
         'Visible to customer' => '',
 
@@ -4644,7 +4644,7 @@ sub Data {
         'My Locked Tickets' => '担当のロック済チケット',
 
         # Perl Module: Kernel/Modules/AgentTicketMentionView.pm
-        'New mention' => '',
+        'New mention' => '新規言及',
         'My Mentions' => '',
 
         # Perl Module: Kernel/Modules/AgentTicketMerge.pm
@@ -4873,7 +4873,7 @@ sub Data {
             '',
 
         # Perl Module: Kernel/Modules/Mentions.pm
-        '%s users will be mentioned' => '',
+        '%s users will be mentioned' => '%s 人のユーザーが言及されます',
 
         # Perl Module: Kernel/Modules/PublicCalendar.pm
         'No %s!' => '%sがありません！',
@@ -5195,9 +5195,9 @@ sub Data {
         'Locked Tickets Total' => 'ロック済チケット合計',
 
         # Perl Module: Kernel/Output/HTML/ToolBar/TicketMention.pm
-        'Total mentions' => '',
-        'Total new mentions' => '',
-        'New mentions' => '',
+        'Total mentions' => '言及総数',
+        'Total new mentions' => '新規言及総数',
+        'New mentions' => '新規言及',
 
         # Perl Module: Kernel/Output/HTML/ToolBar/TicketOwner.pm
         'Owned Tickets New' => '',
@@ -5321,7 +5321,7 @@ sub Data {
         'Error while validating Recipient email address.' => '',
 
         # Perl Module: Kernel/System/Mention.pm
-        'LastMention' => '',
+        'LastMention' => '最近の言及',
 
         # Perl Module: Kernel/System/NotificationEvent.pm
         'Couldn\'t read Notification configuration file. Please make sure the file is valid.' =>
@@ -8612,7 +8612,7 @@ Contentはダイナミック・フィールドの形式によって設定内容�
         'You will receive a notification each time a reminder time is reached for one of your appointments.' =>
             '',
         'Ticket email delivery failure notification' => 'チケット送信失敗通知',
-        'Mention notification' => '',
+        'Mention notification' => '言及通知',
 
         # JS File: var/httpd/htdocs/js/Core.AJAX.js
         'Error during AJAX communication. Status: %s, Error: %s' => '',
@@ -9375,7 +9375,7 @@ Thanks for your help!
         'English (United States)' => '英語(アメリカ合衆国)',
         'Enroll process for this ticket' => '',
         'Enter your shared secret to enable two factor authentication. WARNING: Make sure that you add the shared secret to your generator application and the application works well. Otherwise you will be not able to login anymore without the two factor token.' =>
-            '',
+            '二要素認証を有効にするには、共有シークレットを入力してください。警告: 共有シークレットを認証アプリに登録し、アプリが正常に動作することを必ず確認してください。そうしないと、二要素認証トークンがなければログインできなくなります。',
         'Escalated Tickets' => 'エスカレーションチケット',
         'Escalation view' => 'エスカレーション・ビュー',
         'EscalationTime' => '',
@@ -9459,7 +9459,7 @@ Thanks for your help!
         'Japanese' => '日本語',
         'Korean' => '',
         'Large' => '大',
-        'Last Mentions' => '',
+        'Last Mentions' => '最近の言及',
         'Last Screen Overview' => '',
         'Last customer subject' => '',
         'Last view - limit' => '',
@@ -9527,9 +9527,9 @@ Thanks for your help!
         'Mattermost Username' => '',
         'Max. number of articles per page in TicketZoom' => '',
         'Medium' => '中',
-        'Mentioned in article' => '',
-        'Mentioned in ticket' => '',
-        'Mentions.' => '',
+        'Mentioned in article' => '記事にて言及',
+        'Mentioned in ticket' => 'チケットにて言及',
+        'Mentions.' => '言及。',
         'Merge this ticket and all articles into another ticket' => '別のチケットの全ての記事とこのチケットを結合',
         'Merged Ticket (%s/%s) to (%s/%s).' => 'チケットを（%s/%s）から（%s/%s）にマージしました。',
         'Merged Ticket <ZNUNY_TICKET> to <ZNUNY_MERGE_TO_TICKET>.' => 'チケット番号 <ZNUNY_TICKET> は、チケット番号 <ZNUNY_MERGE_TO_TICKET> にマージされました。',
@@ -9541,14 +9541,14 @@ Thanks for your help!
         'Multiselect' => 'Multiselect',
         'My Queues' => '担当キュー',
         'My Services' => '担当サービス',
-        'My last changed tickets' => '',
+        'My last changed tickets' => '自分が最近変更したチケット',
         'NameX' => '',
         'New Tickets' => '新規チケット',
         'New Window' => '新規ウィンドウ',
         'New Year\'s Day' => '元日',
         'New Year\'s Eve' => '大晦日',
         'New process ticket' => '新規プロセスチケット',
-        'News' => '',
+        'News' => 'ニュース',
         'No public key found.' => '',
         'No valid OpenPGP data found.' => '',
         'None' => 'なし',
@@ -9684,13 +9684,13 @@ Thanks for your help!
             '現在のパスワードと新しいパスワードを入力して、新しいパスワードを設定して下さい。',
         'Set sender email addresses for this system.' => 'このシステムのメール送信者を設定',
         'Set this ticket to pending' => 'このチケットを保留に設定',
-        'Shared Secret' => '',
+        'Shared Secret' => '共有シークレット',
         'Show the history for this ticket' => 'このチケットの履歴を表示',
         'Show the ticket history' => 'チケットの履歴を表示',
         'Shows a preview of the ticket overview (CustomerInfo => 1 - shows also Customer-Info, CustomerInfoMaxSize max. size in characters of Customer-Info).' =>
             'チケット一覧のプレビューを表示します(CustomerInfo => 1 - 顧客情報も表示しますCustomerInfoMaxSize max ? 顧客情報の文字サイズです)。',
         'Shows information on how to start OTRS Daemon' => '',
-        'Shows last mention of tickets.' => '',
+        'Shows last mention of tickets.' => 'チケットにおける最後の言及を表示',
         'Signature data.' => '',
         'Simple' => 'シンプル',
         'Skin' => 'スキン',
