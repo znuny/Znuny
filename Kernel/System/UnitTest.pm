@@ -11,6 +11,7 @@ package Kernel::System::UnitTest;
 
 use strict;
 use warnings;
+use utf8;
 
 use File::stat;
 use Storable();
@@ -398,7 +399,31 @@ sub _HandleFile {
     my $ResultData = eval { Storable::retrieve($ResultDataFile) };
 
     if ( !$ResultData ) {
+        my $ExitCode = $? >> 8;
+        my $Signal   = $? & 127;
+
         print $Self->_Color( 'red', "Could not read result data for $Param{File}.\n" );
+        print $Self->_Color( 'red', "  The test process ended before it could write its results.\n" );
+
+        if ($Signal) {
+            my $Reason = '';
+            if ( $Signal == 9 ) {
+                $Reason = ' (SIGKILL, usually killed by the system because it ran out of memory)';
+            }
+            elsif ( $Signal == 11 ) {
+                $Reason = ' (SIGSEGV, the process crashed)';
+            }
+            print $Self->_Color( 'red', "  Cause: terminated by signal $Signal$Reason.\n" );
+        }
+        elsif ($ExitCode) {
+            print $Self->_Color( 'red', "  Cause: exited early with error code $ExitCode.\n" );
+        }
+        else {
+            print $Self->_Color( 'red', "  Cause: unknown, the process exited normally without writing results.\n" );
+        }
+
+        print $Self->_Color( 'red', "  Check the test output above for errors. Run with --verbose for full output.\n" );
+
         $ResultData->{TestNotOk}++;
     }
 
