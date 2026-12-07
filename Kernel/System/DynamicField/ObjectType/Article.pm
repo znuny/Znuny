@@ -37,7 +37,7 @@ Article object handler for DynamicFields
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::System::DynamicField::ObjectType::Article->new();
+by using Kernel::System::DynamicField::ObjectType::Article-E<gt>new();
 
 =cut
 

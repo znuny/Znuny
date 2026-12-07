@@ -25,6 +25,8 @@ our @ObjectDependencies = (
     'Kernel::System::Ticket::Article',
 );
 
+=head1 PUBLIC INTERFACE
+
 =head2 ArticleFields()
 
 Returns common article fields for an invalid article.

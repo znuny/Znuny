@@ -24,6 +24,8 @@ our @ObjectDependencies = (
     'Kernel::System::User',
 );
 
+=head1 PUBLIC INTERFACE
+
 =head2 ArticleRender()
 
 Returns invalid article HTML.

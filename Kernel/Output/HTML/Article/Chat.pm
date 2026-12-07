@@ -27,6 +27,8 @@ our @ObjectDependencies = (
     'Kernel::System::User',
 );
 
+=head1 PUBLIC INTERFACE
+
 =head2 ArticleFields()
 
 Returns common article fields for a Chat article.

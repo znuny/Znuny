@@ -99,8 +99,8 @@ Convert a string from one charset to another charset.
         To   => 'iso-8859-1',
     );
 
-There is also a Force => 1 option if you need to force the
-already converted string. And Check => 1 if the string result
+There is also a Force =E<gt> 1 option if you need to force the
+already converted string. And Check =E<gt> 1 if the string result
 should be checked to be a valid string (e. g. valid utf-8 string).
 
 Note: the Check parameter is broken for conversions to something

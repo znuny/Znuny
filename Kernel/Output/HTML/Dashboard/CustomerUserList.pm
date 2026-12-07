@@ -84,6 +84,8 @@ sub Config {
     );
 }
 
+=head1 PUBLIC INTERFACE
+
 =head2 Header()
 
 Returns additional header content of dashboard (HTML).

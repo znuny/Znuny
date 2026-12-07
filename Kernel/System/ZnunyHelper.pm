@@ -3810,7 +3810,7 @@ sub _ITSMConfigItemVersionGet {
 
 =head2 _ITSMVersionAdd()
 
-DEPRECATED, use $Self->_ITSMConfigItemVersionAdd instead.
+DEPRECATED, use $Self-E<gt>_ITSMConfigItemVersionAdd instead.
 
 =cut
 
@@ -3822,7 +3822,7 @@ sub _ITSMVersionAdd {
 
 =head2 _ITSMVersionExists()
 
-DEPRECATED, use $Self->_ITSMConfigItemVersionExists instead.
+DEPRECATED, use $Self-E<gt>_ITSMConfigItemVersionExists instead.
 
 =cut
 
@@ -3834,7 +3834,7 @@ sub _ITSMVersionExists {
 
 =head2 _ITSMVersionGet()
 
-DEPRECATED, use $Self->_ITSMConfigItemVersionGet instead.
+DEPRECATED, use $Self-E<gt>_ITSMConfigItemVersionGet instead.
 
 =cut
 

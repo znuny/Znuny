@@ -30,7 +30,7 @@ Kernel::GenericInterface::Operation::Ticket::TicketHistoryGet - GenericInterface
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::GenericInterface::Operation->new();
+by using Kernel::GenericInterface::Operation-E<gt>new();
 
 =cut
 

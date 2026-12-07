@@ -204,8 +204,8 @@ sub CheckValueGet {
 
 =head2 MatchValueGet()
 
-Actually the value that must match is stored in Match ($Param{Condition}->{Match}).
-Since module validations contain the module itself, the value is stored in Value ($Param{Condition}->{Value}).
+Actually the value that must match is stored in Match ($Param{Condition}-E<gt>{Match}).
+Since module validations contain the module itself, the value is stored in Value ($Param{Condition}-E<gt>{Value}).
 Uses template generator to replace smart tags.
 
     my $MatchValue = $TransitionValidationBaseObject->MatchValueGet(

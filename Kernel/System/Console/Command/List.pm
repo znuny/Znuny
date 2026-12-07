@@ -78,6 +78,8 @@ sub Run {
     return $Self->ExitCodeOk();
 }
 
+=head1 PUBLIC INTERFACE
+
 =head2 ListAllCommands()
 
 Returns all available commands, sorted first by directory and then by file name.

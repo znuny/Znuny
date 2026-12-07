@@ -1416,7 +1416,7 @@ sub CertificateRemove {
 
 =head2 CertificateList()
 
-Get hash ref of local certificates filenames(ID => Filename)
+Get hash ref of local certificates filenames(ID =E<gt> Filename)
 
 or
 
@@ -2103,7 +2103,7 @@ sub PrivateRemove {
 
 =head2 PrivateList()
 
-Returns a hash of private key hashes(ID => Filename).
+Returns a hash of private key hashes(ID =E<gt> Filename).
 
     my $PrivateList = $CryptObject->PrivateList();
 

@@ -26,7 +26,7 @@ Kernel::GenericInterface::Mapping::Test - GenericInterface test data mapping bac
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::GenericInterface::Mapping->new();
+by using Kernel::GenericInterface::Mapping-E<gt>new();
 
 =cut
 

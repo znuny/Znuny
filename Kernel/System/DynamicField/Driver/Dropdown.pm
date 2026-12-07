@@ -38,7 +38,7 @@ Please look there for a detailed reference of the functions.
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::System::DynamicField::Backend->new();
+by using Kernel::System::DynamicField::Backend-E<gt>new();
 
 =cut
 

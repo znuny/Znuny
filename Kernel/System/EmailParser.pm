@@ -262,7 +262,7 @@ To get an array of email addresses of an To, Cc or Bcc line back.
         Line => 'Juergen Weber <juergen.qeber@air.com>, me@example.com, hans@example.com (Hans Huber)',
     );
 
-This returns an array with ('Juergen Weber <juergen.qeber@air.com>', 'me@example.com', 'hans@example.com (Hans Huber)').
+This returns an array with ('Juergen Weber <juergen.qeber@air.comE<gt>', 'me@example.com', 'hans@example.com (Hans Huber)').
 
 =cut
 
@@ -1100,7 +1100,7 @@ sub _DecodeString {
 
     my @Chunks = $ParserObject->_MailAddressParse(Email => $Email);
 
-Wrapper for C<Mail::Address->parse($Email)>, but cache it, since it's
+Wrapper for C<Mail::Address-E<gt>parse($Email)>, but cache it, since it's
 not too fast, and often called.
 
 =cut

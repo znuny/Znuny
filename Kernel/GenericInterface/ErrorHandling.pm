@@ -25,8 +25,6 @@ our @ObjectDependencies = (
 
 Kernel::GenericInterface::ErrorHandling - Error object to execute registered error handler modules
 
-=head1 SYNOPSIS
-
 =head1 PUBLIC INTERFACE
 
 =over 4

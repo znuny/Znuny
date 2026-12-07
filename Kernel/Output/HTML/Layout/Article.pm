@@ -236,7 +236,7 @@ or just for including inline documents to upload cache
         AttachmentsInclude => 0,
     );
 
-Both will also work without rich text (if $ConfigObject->Get('Frontend::RichText')
+Both will also work without rich text (if $ConfigObject-E<gt>Get('Frontend::RichText')
 is false), return param will be text/plain instead.
 
 =cut

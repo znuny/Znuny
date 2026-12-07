@@ -150,7 +150,7 @@ The hash reference will be flattened and passed to the constructor of the object
 Alternatively, C<L</ObjectParamAdd()>> can be used to set these parameters at runtime (but this
 must happen before the object was created).
 
-If the C<< Debug => 1 >> option is present, destruction of objects
+If the C<< Debug =E<gt> 1 >> option is present, destruction of objects
 is checked, and a warning is emitted if objects persist after the
 attempt to destroy them.
 
@@ -220,7 +220,7 @@ It is also possible to pass in constructor parameters:
     );
 
 By default, this method will C<die>, if the package cannot be instantiated or the constructor returns undef.
-You can suppress this with C<< Silent => 1 >>, for example to not cause exceptions when trying
+You can suppress this with C<< Silent =E<gt> 1 >>, for example to not cause exceptions when trying
 to load modules based on user configuration.
 
     my $CustomObject = $Kernel::OM->Create(
@@ -400,7 +400,7 @@ sub ObjectParamAdd {
 
 =head2 ObjectEventsHandle()
 
-Execute all queued (C<< Transaction => 1 >>) events for all singleton objects
+Execute all queued (C<< Transaction =E<gt> 1 >>) events for all singleton objects
 that the ObjectManager created before. This can be used to flush the event queue
 before destruction, for example.
 

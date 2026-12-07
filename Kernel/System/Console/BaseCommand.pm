@@ -303,10 +303,10 @@ fetch an option as provided by the user on the command line.
 
     my $Iterations = $CommandObject->GetOption('iterations');
 
-If the option was specified with HasValue => 1, the user provided value will be
+If the option was specified with HasValue =E<gt> 1, the user provided value will be
 returned. Otherwise 1 will be returned if the option was present.
 
-In case of an option with C<Multiple => 1>, an array reference will be returned
+In case of an option with C<Multiple =E<gt> 1>, an array reference will be returned
 if the option was specified, and undef otherwise.
 
 =cut
@@ -626,7 +626,7 @@ sub PrintError {
 
 this method will print the given text to STDOUT.
 
-You can add color tags (C<< <green>...</green>, <yellow>...</yellow>, <red>...</red> >>)
+You can add color tags (C<< <greenE<gt>...</greenE<gt>, <yellowE<gt>...</yellowE<gt>, <redE<gt>...</redE<gt> >>)
 to your text, and they will be replaced with the corresponding terminal escape sequences
 if the terminal supports it (see L</ANSI()>).
 

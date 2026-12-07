@@ -37,6 +37,8 @@ sub new {
     return $Self;
 }
 
+=head1 PUBLIC INTERFACE
+
 =head2 ArticleRender()
 
 Returns article html.

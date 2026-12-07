@@ -20,6 +20,8 @@ our @ObjectDependencies = (
     'Kernel::System::Queue',
 );
 
+=head1 PUBLIC INTERFACE
+
 =head2 GetData()
 
     Example autocompletion module.

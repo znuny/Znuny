@@ -274,8 +274,8 @@ one fails.
 The admin interface stores the IdP CA certificate when a config is saved
 (taken from the IdP metadata if none was uploaded). Only for configs saved
 before that, the certificate is still taken from the IdP metadata here,
-which may fetch it over the network. With Offline => 1 that is skipped and
-such a row fails with NeedsMetadata => 1.
+which may fetch it over the network. With Offline =E<gt> 1 that is skipped and
+such a row fails with NeedsMetadata =E<gt> 1.
 
     my %Result = $PluginObject->PrepareCertificates(
         Row     => $Row,

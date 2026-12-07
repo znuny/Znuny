@@ -889,7 +889,7 @@ sub RTEContentCssInternalGet {
 
 =head2 DocumentComplete()
 
-check and e. g. add <html> and <body> tags to given html string
+check and e. g. add <htmlE<gt> and <bodyE<gt> tags to given html string
 
     my $HTMLDocument = $HTMLUtilsObject->DocumentComplete(
         String   => $String,  # required

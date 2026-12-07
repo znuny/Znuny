@@ -4748,7 +4748,7 @@ sub DeploymentListGet {
 
 =head2 DeploymentUserList()
 
-Get DeploymentID -> UserID list of all user deployments.
+Get DeploymentID -E<gt> UserID list of all user deployments.
 
     my %List = $SysConfigDBObject->DeploymentUserList();
 

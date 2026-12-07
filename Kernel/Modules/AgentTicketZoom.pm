@@ -2740,6 +2740,8 @@ sub _ArticleBoxGet {
     return @ArticleBox;
 }
 
+=head1 PRIVATE FUNCTIONS
+
 =head2 _ArticleRender()
 
 Returns article html.

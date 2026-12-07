@@ -41,6 +41,8 @@ sub new {
     return $Self;
 }
 
+=head1 PUBLIC INTERFACE
+
 =head2 ArticleFields()
 
 Returns common article fields for a MIMEBase article.

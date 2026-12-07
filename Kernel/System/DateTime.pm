@@ -1089,7 +1089,7 @@ sub ToTimeZone {
 
 =head2 ToOTRSTimeZone()
 
-DEPRECATED. Use L</ToZnunyTimeZone> instead.
+DEPRECATED. Use L</ToZnunyTimeZone()> instead.
 
     my $Success = $DateTimeObject->ToOTRSTimeZone();
 
@@ -1703,7 +1703,7 @@ sub ZnunyTimeZoneGet {
 
 =head2 OTRSTimeZoneGet()
 
-DEPRECATED. Use L</ZnunyTimeZoneGet> instead.
+DEPRECATED. Use L</ZnunyTimeZoneGet()> instead.
 
 Returns the time zone set for Znuny (data storage time zone).
 
@@ -2224,7 +2224,7 @@ sub _AutocorrectNonExistingDateTimeForTimeZone {
 
 =head2 _OpIsNewerThan()
 
-Operator overloading for >
+Operator overloading for E<gt>
 
 =cut
 
@@ -2258,7 +2258,7 @@ sub _OpIsOlderThan {
 
 =head2 _OpIsNewerThanOrEquals()
 
-Operator overloading for >=
+Operator overloading for E<gt>=
 
 =cut
 

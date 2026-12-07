@@ -33,6 +33,8 @@ sub GetData {
     return;
 }
 
+=head1 PRIVATE FUNCTIONS
+
 =head2 _MapData()
 
 Ensures correct format of returned data as expected by frontend.

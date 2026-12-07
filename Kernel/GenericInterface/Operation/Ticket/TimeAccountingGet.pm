@@ -31,7 +31,7 @@ Kernel::GenericInterface::Operation::Ticket::TimeAccountingGet - GenericInterfac
 =head2 new()
 
 Usually, you want to create an instance of this
-by using Kernel::GenericInterface::Operation->new();
+by using Kernel::GenericInterface::Operation-E<gt>new();
 
 =cut
 

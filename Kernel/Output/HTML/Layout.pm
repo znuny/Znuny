@@ -563,7 +563,7 @@ return html for browser to redirect
         ExtURL => "http://some.example.com/",
     );
 
-During login action, C<Login => 1> should be passed to Redirect(),
+During login action, C<Login =E<gt> 1> should be passed to Redirect(),
 which indicates that if the browser has cookie support, it is OK
 for the session cookie to be not yet set.
 
@@ -3803,8 +3803,8 @@ sub BuildDateSelection {
         my %Year;
         if ($ShowYear) {
             if ( defined $Param{YearPeriodPast} && defined $Param{YearPeriodFuture} ) {
-                for ( $Y - $Param{YearPeriodPast} .. $Y + $Param{YearPeriodFuture} ) {
-                    $Year{$_} = $_;
+                for my $Key ( $Y - $Param{YearPeriodPast} .. $Y + $Param{YearPeriodFuture} ) {
+                    $Year{$Key} = $Key;
                 }
             }
             else {
@@ -5298,7 +5298,7 @@ sub RichText2Ascii {
 =head2 RichTextDocumentComplete()
 
 1) add html, body, ... tags to be a valid html document
-2) replace links of inline content e. g. images to <img src="cid:xxxx" />
+2) replace links of inline content e. g. images to <img src="cid:xxxx" /E<gt>
 
     $HTMLBody = $LayoutObject->RichTextDocumentComplete(
         String => $HTMLBody,
@@ -6442,7 +6442,7 @@ sub _DisableBannerCheck {
 
 =head2 _RemoveScriptTags()
 
-This function will remove the surrounding <script> tags of a
+This function will remove the surrounding <scriptE<gt> tags of a
 piece of JavaScript code, if they are present, and return the result.
 
     my $CodeContent = $LayoutObject->_RemoveScriptTags(Code => $SomeCode);
@@ -6489,7 +6489,7 @@ sub _RemoveScriptTags {
 
 This sub has two main functionalities:
 1. Check every line and make sure that "\n" is the ending of the line.
-2. If the line does _not_ start with ">" (e.g. not cited text)
+2. If the line does _not_ start with "E<gt>" (e.g. not cited text)
 wrap it after the number of "MaxCharacters" (e.g. if MaxCharacters is "80" wrap after 80 characters).
 Do this _just_ if the line, that should be wrapped, contains space characters at which the line can be wrapped.
 

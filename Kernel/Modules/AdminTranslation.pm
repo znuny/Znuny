@@ -984,7 +984,7 @@ sub _ValidateName {
 
 =head2 _ValidateMandatory()
 
-Checks if mandatory parameters (defined in ``$Self->{MandatoryParams}->{Fieldname}`` ) are present and have at least length.
+Checks if mandatory parameters (defined in ``$Self-E<gt>{MandatoryParams}-E<gt>{Fieldname}`` ) are present and have at least length.
 
     my $Success = $Self->_ValidateMandatory(
         Errors           => {}, # Hashref that gets filled with error messages if _Validate fails on some entries

@@ -380,7 +380,7 @@ sub Auth {
 
 =head2 GetLastErrorMessage()
 
-Retrieve $Self->{LastErrorMessage} content.
+Retrieve $Self-E<gt>{LastErrorMessage} content.
 
     my $AuthErrorMessage = $AuthObject->GetLastErrorMessage();
 

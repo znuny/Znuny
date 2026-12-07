@@ -471,7 +471,7 @@ get a hash of Appointments.
 
 returns an array of hashes with select Appointment data or simple array of AppointmentIDs:
 
-Result => 'HASH':
+Result =E<gt> 'HASH':
 
     @Appointments = [
         {
@@ -524,7 +524,7 @@ Result => 'HASH':
         # ...
     ];
 
-Result => 'ARRAY':
+Result =E<gt> 'ARRAY':
 
     @Appointments = [ 1, 2, ... ]
 

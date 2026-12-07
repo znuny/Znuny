@@ -37,7 +37,7 @@ Ticket object handler for DynamicFields
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::System::DynamicField::ObjectType::Ticket->new();
+by using Kernel::System::DynamicField::ObjectType::Ticket-E<gt>new();
 
 =cut
 

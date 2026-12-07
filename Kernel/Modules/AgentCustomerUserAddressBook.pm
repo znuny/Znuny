@@ -937,6 +937,8 @@ sub _MaskForm {
     return $Output;
 }
 
+=head1 PRIVATE FUNCTIONS
+
 =head2 _GetCustomerUserSearchFields()
 
 Get the search fields from the customer user map config for the given types (otherwise all search fields).

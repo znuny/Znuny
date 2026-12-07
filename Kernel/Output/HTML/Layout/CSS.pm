@@ -19,6 +19,8 @@ our @ObjectDependencies = (
     'Kernel::System::Main',
 );
 
+=head1 PUBLIC INTERFACE
+
 =head2 CreateDynamicCSS()
 
 Creates and returns a CSS string from Kernel::Output::CSS modules.

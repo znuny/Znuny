@@ -411,7 +411,7 @@ sub ConfigItemAttributesGet {
 
 =head2 XMLData2StringifiedXMLData()
 
-Converts XMLdata structure (used by $ZnunyHelperObject => _ITSMConfigItemVersionAdd()) to stringified XMLData 'CPU::1'.
+Converts XMLdata structure (used by $ZnunyHelperObject =E<gt> _ITSMConfigItemVersionAdd()) to stringified XMLData 'CPU::1'.
 This function should be integrated into Znuny::ITSM.
 
     my $StringifiedXMLData = $ConfigItemUpdateObject->XMLData2StringifiedXMLData(
@@ -513,7 +513,7 @@ sub XMLData2StringifiedXMLData {
 
 =head2 StringifiedXMLData2XMLData()
 
-Converts stringified XMLData 'CPU::1' for config-item into XMLdata structure (used by $ZnunyHelperObject => _ITSMConfigItemVersionAdd()).
+Converts stringified XMLData 'CPU::1' for config-item into XMLdata structure (used by $ZnunyHelperObject =E<gt> _ITSMConfigItemVersionAdd()).
 This function should be integrated into Znuny::ITSM.
 
     my $XMLData = $ConfigItemUpdateObject->StringifiedXMLData2XMLData(

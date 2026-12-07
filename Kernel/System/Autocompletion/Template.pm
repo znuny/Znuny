@@ -25,6 +25,8 @@ our @ObjectDependencies = (
     'Kernel::System::Ticket',
 );
 
+=head1 PUBLIC INTERFACE
+
 =head2 GetData()
 
     Template autocompletion module.

@@ -46,7 +46,7 @@ sub _OutputFilterHookShift {
     my $Name = $Param{Name};
     my $All  = $Param{All};
 
-=for comment
+=begin comment
 
 Example html for a hook:
 
@@ -61,6 +61,8 @@ Example html for a hook:
             <div class="Clear"></div>
         </div>
 <!--HookEndDynamicField-->
+
+=end comment
 
 =cut
 
@@ -116,7 +118,7 @@ sub _OutputFilterHookReplace {
     my $Name    = $Param{Name};
     my $Replace = $Param{Replace};
 
-=for comment
+=begin comment
 
 Example html for a hook:
 
@@ -131,6 +133,8 @@ Example html for a hook:
             <div class="Clear"></div>
         </div>
     <!--HookEndDynamicField-->
+
+=end comment
 
 =cut
 
@@ -181,7 +185,7 @@ sub _OutputFilterHookExists {
 
     my $Name = $Param{Name};
 
-=for comment
+=begin comment
 
 Example html for a hook:
 
@@ -196,6 +200,8 @@ Example html for a hook:
             <div class="Clear"></div>
         </div>
     <!--HookEndDynamicField-->
+
+=end comment
 
 =cut
 
@@ -230,7 +236,7 @@ sub _OutputFilterHookInsertAfter {
     my $Name    = $Param{Name};
     my $Content = $Param{Content};
 
-=for comment
+=begin comment
 
 Example html for a hook:
 
@@ -245,6 +251,8 @@ Example html for a hook:
             <div class="Clear"></div>
         </div>
     <!--HookEndDynamicField-->
+
+=end comment
 
 =cut
 
@@ -284,7 +292,7 @@ sub _OutputFilterHookInsertBefore {
     my $Name    = $Param{Name};
     my $Content = $Param{Content};
 
-=for comment
+=begin comment
 
 Example html for a hook:
 
@@ -299,6 +307,8 @@ Example html for a hook:
             <div class="Clear"></div>
         </div>
     <!--HookEndDynamicField-->
+
+=end comment
 
 =cut
 

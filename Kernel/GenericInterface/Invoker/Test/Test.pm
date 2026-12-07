@@ -29,7 +29,7 @@ Kernel::GenericInterface::Invoker::Test::Test - GenericInterface test Invoker ba
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::GenericInterface::Invoker->new();
+by using Kernel::GenericInterface::Invoker-E<gt>new();
 
 =cut
 

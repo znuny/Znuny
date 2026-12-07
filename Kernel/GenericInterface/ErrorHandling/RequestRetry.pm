@@ -23,8 +23,6 @@ our @ObjectDependencies = (
 
 Kernel::GenericInterface::ErrorHandling::RequestRetry - Module do decide about rescheduling for failed requests
 
-=head1 SYNOPSIS
-
 =head1 PUBLIC INTERFACE
 
 =over 4

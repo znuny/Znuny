@@ -316,6 +316,8 @@ sub _ShowFilesWidget {
     return $Output;
 }
 
+=head1 PUBLIC INTERFACE
+
 =head2 GetFiles()
 
 returns all custom, package and changed files.

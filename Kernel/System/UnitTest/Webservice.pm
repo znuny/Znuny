@@ -288,7 +288,7 @@ sub MockFromFile {
 
 =head2 Result()
 
-Returns the result of all requests since beginning or the last $UnitTestWebserviceObject->Result() call.
+Returns the result of all requests since beginning or the last $UnitTestWebserviceObject-E<gt>Result() call.
 Result cache will be cleared.
 
     my $Result = $UnitTestWebserviceObject->Result();

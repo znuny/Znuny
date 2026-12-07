@@ -731,6 +731,8 @@ sub _RequestParamsGet {
     return \%GetParam;
 }
 
+=head1 PRIVATE FUNCTIONS
+
 =head2 _ErrorHandlingTypeCheck()
 
 checks if a given ErrorHandlingType is registered in the system.

@@ -33,7 +33,7 @@ Kernel::GenericInterface::Transport::HTTP::REST - GenericInterface network trans
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::GenericInterface::Transport->new();
+by using Kernel::GenericInterface::Transport-E<gt>new();
 
 =cut
 

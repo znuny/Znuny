@@ -31,7 +31,7 @@ Invoker that passes request and response data through unchanged.
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::GenericInterface::Invoker->new();
+by using Kernel::GenericInterface::Invoker-E<gt>new();
 
 =cut
 

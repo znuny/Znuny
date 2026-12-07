@@ -1188,7 +1188,7 @@ sub _ACLItemOutput {
 
 =head2 _ACLMigrateFrom33()
 
-Updates ACLs structure my changing the Possible->Action hash ref to a PossibleNot->Action array ref
+Updates ACLs structure my changing the Possible-E<gt>Action hash ref to a PossibleNot-E<gt>Action array ref
 with just the elements that where set to 0 in the original ACL:
 
     my $ACL = $ACLObject->_ACLMigrateFrom33 (

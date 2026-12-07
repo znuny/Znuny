@@ -19,14 +19,12 @@ our $ObjectManagerDisabled = 1;
 
 Kernel::GenericInterface::Mapping::OutOfOffice
 
-=head1 SYNOPSIS
-
 =head1 PUBLIC INTERFACE
 
 =head2 new()
 
 usually, you want to create an instance of this
-by using Kernel::GenericInterface::Mapping->new();
+by using Kernel::GenericInterface::Mapping-E<gt>new();
 
 =cut
 

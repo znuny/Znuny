@@ -32,6 +32,8 @@ sub new {
     return $Self;
 }
 
+=head1 PUBLIC INTERFACE
+
 =head2 ArticleFields()
 
 Returns article fields for specific article backend.

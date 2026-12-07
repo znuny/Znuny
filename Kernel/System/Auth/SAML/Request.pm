@@ -77,6 +77,8 @@ sub CreateURL {
     return $URL;
 }
 
+=head1 PUBLIC INTERFACE
+
 =head2 CreateLogoutURL()
 
 Builds a signed (or unsigned, if no signing key is configured) SAML
