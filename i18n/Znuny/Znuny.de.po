@@ -9354,7 +9354,7 @@ msgstr "Startseite"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/InstallerLicense.tt
 msgid "Don't accept license"
-msgstr "Lizenz _nicht_ akzeptieren"
+msgstr "Lizenz nicht akzeptieren"
 
 #. TT Template: Kernel/Output/HTML/Templates/Standard/InstallerLicense.tt
 msgid "Accept license and continue"

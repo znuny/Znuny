@@ -3354,7 +3354,7 @@ sub Data {
         'Start page' => 'Startseite',
 
         # TT Template: Kernel/Output/HTML/Templates/Standard/InstallerLicense.tt
-        'Don\'t accept license' => 'Lizenz _nicht_ akzeptieren',
+        'Don\'t accept license' => 'Lizenz nicht akzeptieren',
         'Accept license and continue' => 'Lizenz akzeptieren und fortfahren',
 
         # TT Template: Kernel/Output/HTML/Templates/Standard/InstallerSystem.tt
