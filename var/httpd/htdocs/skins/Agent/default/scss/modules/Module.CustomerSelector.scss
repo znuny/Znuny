@@ -211,7 +211,7 @@ $customerSelectorOpacityHover: 0.8;
           position: absolute;
           top: $customerSelectorFullSize;
           left: 0;
-          z-index: 100;
+          z-index: 9000;
 
           li {
             padding: 8px 4px;

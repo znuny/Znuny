@@ -173,7 +173,7 @@ did not receive this file, see http://www.gnu.org/licenses/agpl.txt.
   position: absolute;
   top: 100%;
   left: 0;
-  z-index: 100;
+  z-index: 9000;
 }
 .modCustomerSelector > .inner .customerSelector .customerSelectorField .customerSelectorFieldSuggest li {
   padding: 8px 4px;
