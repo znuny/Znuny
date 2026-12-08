@@ -602,13 +602,15 @@ sub PackageInstall {
         ],
     );
 
-    # install config
-    $Self->_ConfigurationDeploy(
-        Comments => "Package Install $Structure{Name}->{Content} $Structure{Version}->{Content}",
-        Package  => $Structure{Name}->{Content},
-        Action   => 'PackageInstall',
-        UserID   => $Param{UserID},
-    );
+    # install config (only needed if the package ships SysConfig XML files, for performance reasons)
+    if ( $Self->_HasConfigurationXMLFiles( Structure => \%Structure ) ) {
+        $Self->_ConfigurationDeploy(
+            Comments => "Package Install $Structure{Name}->{Content} $Structure{Version}->{Content}",
+            Package  => $Structure{Name}->{Content},
+            Action   => 'PackageInstall',
+            UserID   => $Param{UserID},
+        );
+    }
 
     # install database (post)
     if ( $Structure{DatabaseInstall} && $Structure{DatabaseInstall}->{post} ) {
@@ -1265,13 +1267,15 @@ sub PackageUninstall {
     # remove old packages
     $Self->RepositoryRemove( Name => $Structure{Name}->{Content} );
 
-    # install config
-    $Self->_ConfigurationDeploy(
-        Comments => "Package Uninstall $Structure{Name}->{Content} $Structure{Version}->{Content}",
-        Package  => $Structure{Name}->{Content},
-        Action   => 'PackageUninstall',
-        UserID   => $Param{UserID},
-    );
+    # install config (only needed if the package shipped SysConfig XML files, for performance reasons)
+    if ( $Self->_HasConfigurationXMLFiles( Structure => \%Structure ) ) {
+        $Self->_ConfigurationDeploy(
+            Comments => "Package Uninstall $Structure{Name}->{Content} $Structure{Version}->{Content}",
+            Package  => $Structure{Name}->{Content},
+            Action   => 'PackageUninstall',
+            UserID   => $Param{UserID},
+        );
+    }
 
     # uninstall database (post)
     if ( !$Param{KeepData} && $Structure{DatabaseUninstall} && $Structure{DatabaseUninstall}->{post} ) {
@@ -5090,6 +5094,34 @@ sub _ConfigurationFilesDeployCheck {
     }
 
     return $Success;
+}
+
+=head2 _HasConfigurationXMLFiles()
+
+Checks if the parsed package structure contains SysConfig XML files (Kernel/Config/Files/XML/*.xml).
+
+    my $HasXMLFiles = $PackageObject->_HasConfigurationXMLFiles(
+        Structure => \%Structure,    # result of PackageParse()
+    );
+
+=cut
+
+sub _HasConfigurationXMLFiles {
+    my ( $Self, %Param ) = @_;
+
+    my $Filelist = $Param{Structure}->{Filelist};
+
+    # without a file list the configuration is deployed as before
+    return 1 if ref $Filelist ne 'ARRAY';
+
+    FILE:
+    for my $File ( @{$Filelist} ) {
+
+        next FILE if !defined $File->{Location};
+        return 1  if $File->{Location} =~ m{\AKernel/Config/Files/XML/.+\.xml\z}msxi;
+    }
+
+    return 0;
 }
 
 sub DESTROY {
