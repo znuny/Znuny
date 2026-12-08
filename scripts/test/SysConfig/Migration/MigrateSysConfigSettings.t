@@ -151,6 +151,31 @@ my @Tests = (
         }
     },
     {
+        Name         => 'Array - AddEffectiveValue skips existing values',
+        OriginalData => {
+            Name           => 'EmptyArray',
+            EffectiveValue => [
+                'thirdparty/jquery-3.5.1/jquery.js',
+            ],
+            IsValid => 1,
+        },
+        Data => {
+            'EmptyArray' => {
+                AddEffectiveValue => [
+                    'thirdparty/jquery-3.5.1/jquery.js',
+                    'thirdparty/canvg-1.4/canvg.js',
+                ]
+            }
+        },
+        Expected => {
+            Name           => 'EmptyArray',
+            EffectiveValue => [
+                'thirdparty/jquery-3.5.1/jquery.js',
+                'thirdparty/canvg-1.4/canvg.js',
+            ]
+        }
+    },
+    {
         Name         => 'Array - UpdateEffectiveValue',
         OriginalData => {
             Name           => 'EmptyArray',
@@ -291,6 +316,34 @@ my @Tests = (
                 'c' => 3,
                 'd' => 4,
             }
+        }
+    },
+    {
+        Name         => 'Hash - AddEffectiveValue merges lists',
+        OriginalData => {
+            Name           => 'EmptyHashOfArrays',
+            EffectiveValue => {
+                CSS        => ['Core.Custom.css'],
+                JavaScript => [ 'Core.Custom.js', 'Core.UI.Nav.js' ],
+            },
+            IsValid => 1,
+        },
+        Data => {
+            EmptyHashOfArrays => {
+                AddEffectiveValue => {
+                    CSS        => [ 'modules/Module.Nav.css', 'Core.Custom.css' ],
+                    JavaScript => [ 'Core.UI.Nav.js',         'Core.Other.js' ],
+                    Other      => ['Core.New.js'],
+                },
+            }
+        },
+        Expected => {
+            Name           => 'EmptyHashOfArrays',
+            EffectiveValue => {
+                CSS        => [ 'Core.Custom.css', 'modules/Module.Nav.css' ],
+                JavaScript => [ 'Core.Custom.js',  'Core.UI.Nav.js', 'Core.Other.js' ],
+                Other      => ['Core.New.js'],
+            },
         }
     },
     {

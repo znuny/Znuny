@@ -1,4 +1,5 @@
 # 7.5.2 2026-??-??
+ - 2026-12-08 Fixed: Migration now adds Core.UI.Nav.js, Module.Nav.css and the UserNavLayout preference keys to modified settings Loader::Module::AgentTicketQueue###002-Ticket, Loader::Module::AgentTicketService###002-Ticket and AgentPreferences::AJAXUpdate::AllowedKeys###Framework (e.g. changed by NoteToLinkedTicket), so the queue and service navigation layouts work after the update.
  - 2026-12-04 Added support to ignore .postgresql files in znuny.SetPermissions.pl. Thanks to Marius Timmer (@MariusTimmer) [PR#884](https://github.com/znuny/Znuny/pull/884).
  - 2026-12-03 Fixed: Installer crashed on trying to access a non-existing database.
  - 2026-12-01 Changed: Reworked installer test and test database handling.

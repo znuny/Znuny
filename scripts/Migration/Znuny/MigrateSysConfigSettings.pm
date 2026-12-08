@@ -124,6 +124,31 @@ sub _GetMigrateSysConfigSettings {
         OTRSTimeZone => {
             UpdateName => 'ZnunyTimeZone',
         },
+
+        # Queue and service navigation layouts: add new files and preference keys to settings
+        # that may have been modified by the administrator or by add-ons (e.g. NoteToLinkedTicket).
+        'Loader::Module::AgentTicketQueue###002-Ticket' => {
+            AddEffectiveValue => {
+                CSS        => ['modules/Module.Nav.css'],
+                JavaScript => ['Core.UI.Nav.js'],
+            },
+        },
+        'Loader::Module::AgentTicketService###002-Ticket' => {
+            AddEffectiveValue => {
+                CSS        => ['modules/Module.Nav.css'],
+                JavaScript => ['Core.UI.Nav.js'],
+            },
+        },
+        'AgentPreferences::AJAXUpdate::AllowedKeys###Framework' => {
+            AddEffectiveValue => [
+                '\AUserNavLayoutQueue\z',
+                '\AUserNavLayoutQueuePosition\z',
+                '\AUserNavLayoutQueueState\z',
+                '\AUserNavLayoutService\z',
+                '\AUserNavLayoutServicePosition\z',
+                '\AUserNavLayoutServiceState\z',
+            ],
+        },
     );
 
     return %MigrateSysConfigSettings;

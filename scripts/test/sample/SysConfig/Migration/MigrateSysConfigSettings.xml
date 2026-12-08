@@ -16,6 +16,22 @@
             </Hash>
         </Value>
     </Setting>
+    <Setting Name="EmptyHashOfArrays" Required="0" Valid="1">
+        <Description>Test.</Description>
+        <Navigation>Dev</Navigation>
+        <Value>
+            <Hash>
+                <Item Key="CSS">
+                    <Array>
+                    </Array>
+                </Item>
+                <Item Key="JavaScript">
+                    <Array>
+                    </Array>
+                </Item>
+            </Hash>
+        </Value>
+    </Setting>
     <Setting Name="EmptyArray" Required="0" Valid="1">
         <Description>Test.</Description>
         <Navigation>Dev</Navigation>

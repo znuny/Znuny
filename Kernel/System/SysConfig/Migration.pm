@@ -111,6 +111,17 @@ The values are taken from a backed up ZZZAAuto.pm which contains the old config.
 
 # Hash
 
+    # Add values to lists in a hash (existing values are kept, already existing values are not added again).
+    my $Success = $SysConfigMigrationObject->MigrateSysConfigSettings(
+        Data => {
+            'Loader::Module::AgentTicketQueue###002-Ticket' => {
+                AddEffectiveValue => {
+                    JavaScript => ['Core.UI.Nav.js'],
+                },
+            },
+        }
+    );
+
     # Added EffectiveValue, updated old version to new and delete an old EffectiveValue.
     my $Success = $SysConfigMigrationObject->MigrateSysConfigSettings(
         Data => {
@@ -221,7 +232,10 @@ sub MigrateSysConfigSettings {
                 )
             {
 
-                push @{$EffectiveValue}, @{ $Data{$SettingName}->{AddEffectiveValue} };
+                # Add only values that do not exist yet.
+                my %ExistingValues = map { $_ => 1 } grep { defined $_ && !ref $_ } @{$EffectiveValue};
+                push @{$EffectiveValue},
+                    grep { ref $_ || !$ExistingValues{$_} } @{ $Data{$SettingName}->{AddEffectiveValue} };
                 $NewSetting{EffectiveValue} = $EffectiveValue;
             }
 
@@ -286,6 +300,22 @@ sub MigrateSysConfigSettings {
                     %{$EffectiveValue},
                     %{ $Data{$SettingName}->{AddEffectiveValue} },
                 );
+
+                # Lists (e.g. Loader CSS/JavaScript) are merged instead of replaced.
+                ADDKEY:
+                for my $AddKey ( sort keys %{ $Data{$SettingName}->{AddEffectiveValue} } ) {
+                    my $AddValue = $Data{$SettingName}->{AddEffectiveValue}->{$AddKey};
+
+                    next ADDKEY if ref $AddValue ne 'ARRAY';
+                    next ADDKEY if ref $EffectiveValue->{$AddKey} ne 'ARRAY';
+
+                    my %ExistingValues = map { $_ => 1 } grep { defined $_ && !ref $_ } @{ $EffectiveValue->{$AddKey} };
+
+                    $NewSetting{EffectiveValue}->{$AddKey} = [
+                        @{ $EffectiveValue->{$AddKey} },
+                        grep { ref $_ || !$ExistingValues{$_} } @{$AddValue},
+                    ];
+                }
             }
 
             # UpdateEffectiveValue
