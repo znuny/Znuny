@@ -47,6 +47,34 @@ sub _GetMigrateSysConfigSettings {
 
     my %MigrateSysConfigSettings = (
 
+        #
+        # Znuny 7.3
+        #
+        "Frontend::ToolBarModule###210-Ticket::TicketSearchProfile" => {
+            AddEffectiveValue => {
+                Name => 'SearchTemplate',
+            },
+        },
+        "Frontend::ToolBarModule###220-Ticket::TicketSearchFulltext" => {
+            AddEffectiveValue => {
+                Block => 'ToolBarSearch',
+            },
+        },
+        "Frontend::ToolBarModule###230-CICSearchCustomerID" => {
+            AddEffectiveValue => {
+                Block => 'ToolBarSearch',
+            },
+        },
+        "Frontend::ToolBarModule###240-CICSearchCustomerUser" => {
+            AddEffectiveValue => {
+                Block => 'ToolBarSearch',
+                Name  => 'CustomerUser',
+            },
+        },
+
+        #
+        # Znuny 7.5
+        #
         # Znuny-ZoomArticlePDFPreview and its Znuny4OTRS predecessor were merged into the framework.
         "Znuny4OTRSZoomArticlePDFPreview###Width" => {
             UpdateName => "ArticleZoomPDFPreview###Width",

@@ -36,6 +36,22 @@ sub Run {
     my $Verbose = $Param{CommandlineOptions}->{Verbose} || 0;
 
     my @Tasks = (
+
+        #
+        # Znuny 7.3
+        #
+        {
+            Message => 'Create missing primary keys for database tables.',
+            Module  => 'CreatePrimaryKeys',
+        },
+        {
+            Message => 'Adds owner columns to database table web_upload_cache.',
+            Module  => 'WebUploadCacheOwner',
+        },
+
+        #
+        # Znuny 7.5
+        #
         {
             Message => 'Create database table service_customer_company.',
             Module  => 'ServiceCustomerCompany',
