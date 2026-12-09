@@ -176,6 +176,37 @@ $Self->Is(
     'Prepare() Limit 1 and Start 1 returns one row',
 );
 
+# Start must skip rows even if the last selected column is false (0, empty string or NULL).
+my @ValidIDs;
+$DBObject->Prepare(
+    SQL => 'SELECT id FROM valid ORDER BY id ASC',
+);
+while ( my @Row = $DBObject->FetchrowArray() ) {
+    push @ValidIDs, $Row[0];
+}
+
+for my $FalseValue ( '0', "''", 'NULL' ) {
+    $Success = $DBObject->Prepare(
+        SQL   => "SELECT id, $FalseValue FROM valid ORDER BY id ASC",
+        Limit => 1,
+        Start => 1,
+    );
+    $Self->True(
+        $Success,
+        "Prepare() accepts Limit 1 and Start 1 with last column $FalseValue",
+    );
+
+    my @FetchedIDs;
+    while ( my @Row = $DBObject->FetchrowArray() ) {
+        push @FetchedIDs, $Row[0];
+    }
+    $Self->IsDeeply(
+        \@FetchedIDs,
+        [ $ValidIDs[1] ],
+        "Prepare() Limit 1 and Start 1 returns the second row when the last column is $FalseValue",
+    );
+}
+
 $Success = $DBObject->Prepare(
     SQL   => $SQL,
     Limit => 100_000_000,

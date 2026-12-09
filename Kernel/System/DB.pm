@@ -889,7 +889,11 @@ sub FetchrowArray {
     # fetch first not used rows
     if ( $Self->{LimitStart} ) {
         for my $Row ( 1 .. $Self->{LimitStart} ) {
-            if ( !$Self->{Cursor}->fetchrow_array() ) {
+
+            # Use list context: in scalar context, fetchrow_array() returns a single column value
+            # (the last one with DBD::mysql), so a row ending in 0, '' or NULL would end the skip loop.
+            my @SkippedRow = $Self->{Cursor}->fetchrow_array();
+            if ( !@SkippedRow ) {
                 $Self->{LimitStart} = 0;
                 return ();
             }
