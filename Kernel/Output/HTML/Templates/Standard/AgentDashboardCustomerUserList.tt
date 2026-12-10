@@ -102,7 +102,7 @@
 [% RenderBlockEnd("ContentLargeCustomerUserListNewAgentTicketEmail") %]
         [% IF Data.EditCustomerPermission %]
             <td class="Center">
-                <a href="[% Env("Baselink") %]Action=AdminCustomerUser;Subaction=Change;ID=[% Data.CustomerKey | uri %];Nav=Agent" title="Edit customer user">
+                <a href="[% Env("Baselink") %]Action=AdminCustomerUser;Subaction=Change;ID=[% Data.CustomerKey | uri %];Nav=Agent" title="[% Translate("Edit customer user") | html %]">
                     <i class="fa fa-pencil-square-o"></i>
                 </a>
             </td>
