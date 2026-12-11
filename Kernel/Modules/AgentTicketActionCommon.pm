@@ -2357,7 +2357,7 @@ sub _Mask {
             %OldOwnersShown = $TicketObject->TicketAclData();
         }
 
-        $Selected{OwnerID} = $Param{NewOwnerID} || $Param{OwnerID} || '';
+        $Selected{OwnerID} = $Param{NewOwnerID} || $Ticket{OwnerID} || '';
 
         # build string
         $Param{OwnerStrg} = $LayoutObject->BuildSelection(
@@ -2428,7 +2428,7 @@ sub _Mask {
 
         @ShownUsers{ keys %ShownUsers } = @AllGroupsMembersFullnames{ keys %ShownUsers };
 
-        $Selected{ResponsibleID} = $Param{NewResponsibleID} || $Param{ResponsibleID} || '';
+        $Selected{ResponsibleID} = $Param{NewResponsibleID} || $Ticket{ResponsibleID} || '';
 
         # get responsible
         $Param{ResponsibleStrg} = $LayoutObject->BuildSelection(
