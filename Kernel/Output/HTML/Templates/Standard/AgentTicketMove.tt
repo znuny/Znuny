@@ -151,7 +151,7 @@
                                                         <div class="col-12">
                                                             <div class="mod modDynamicField">
                                                                 <div class="inner">
-                                                                    <div lass="Row Row_DynamicField_[% Data.Name | html %] dynamicField dynamicField[% Data.Name | html %]">
+                                                                    <div class="Row Row_DynamicField_[% Data.Name | html %] dynamicField dynamicField[% Data.Name | html %]">
                                                                         [% Data.Label %]
                                                                         <div class="Field">
                                                                             [% Data.Field %]
